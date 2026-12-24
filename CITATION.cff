@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Nearly All Holes in the Lightly Doped Hubbard Model Gather in One Nearly Round Drop at Every Fixed Strong Repulsion U"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-24
+doi: "10.5281/zenodo.25601415"
+repository-code: "https://github.com/david44hello/paper_hubbard-model-one-nearly-round-drop"

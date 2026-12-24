@@ -1,0 +1,1046 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Nearly All Holes in the Lightly Doped Hubbard Model Gather in One Nearly Round Drop at Every Fixed Strong Repulsion U},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\sD}{\mathsf{d}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\sh}{\mathsf{h}}
+\newcommand{\sM}{\mathfrak{M}}
+\newcommand{\sfF}{\mathsf F}
+\newcommand{\sfM}{\mathsf M}
+\newcommand{\sfN}{\mathsf N}
+\newcommand{\sfO}{\mathsf O}
+\newcommand{\sfV}{\mathsf V}
+\newcommand{\sJ}{\mathfrak J}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\vk}{\varkappa}
+\newcommand{\DD}{\mathfrak D}
+\DeclareMathOperator{\Pay}{Pay}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\sm}{s_{\rm m}}
+\newcommand{\sP}{s_{\rm p}}
+\newcommand{\bs}{\bar s}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\dd}{\,d}
+\newcommand{\lnorm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\pp}{{\boldsymbol p}}
+\newcommand{\be}{\bar e}
+\newcommand{\Dq}{\mathsf D}
+\DeclareMathOperator{\Per}{Per}
+\title[One nearly round drop of holes in the Hubbard model]{Nearly All Holes in the Lightly Doped Hubbard Model Gather in One Nearly Round Drop at Every Fixed Strong Repulsion $U$}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B24, 82B26, 81V74}
+\keywords{Hubbard model, phase separation, doped antiferromagnet, strong repulsion, droplet, surface tension, Wulff shape, isoperimetric inequality, ground state, strongly correlated electrons}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25601416}{December 24, 2026, 13:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SQGGV.HMGXZ}{mathpreprints.org/SQGGV.HMGXZ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the ground states of the Hubbard model with nearest-neighbor hopping on the square and on the simple cubic lattice, with $h$ fewer electrons than sites. We say that there are $h$ holes. In a companion paper we proved that for every fixed large repulsion $U$ the energy per site is exactly linear in the density of holes on an interval that begins at zero. So a lightly doped system is in equilibrium between the undoped phase and a phase that is rich in holes. Here we show where the second phase is: nearly all holes lie in \emph{one} region, which is nearly a ball, and they fill it with a nearly constant density. The holes change the energy by the exact slope times $h$, plus the energy of the surface of this ball, up to a small fraction of the latter. For every prescribed accuracy $U$ and $h$ have to be large enough, but \emph{$U$ does not depend on $h$ or on the size of the system.} So the result holds in the thermodynamic limit at a fixed repulsion and a fixed small density of holes, where before a single region was known only for $U\to\infty$ at a fixed number of holes. The main difficulty is that all errors must be small compared with the surface of the drop. In the interior and in the surroundings of the drop we therefore never calculate an energy. We compare with the true ground states of the two phases.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SQGGV.HMGXZ}{mathpreprints.org/SQGGV.HMGXZ} and \href{https://github.com/david44hello/paper_hubbard-model-one-nearly-round-drop/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 13:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25601416}{doi:10.5281/zenodo.25601416} (latest \href{https://doi.org/10.5281/zenodo.25601415}{25601415}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hubbard-model-one-nearly-round-drop/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{sec:intro}
+\subsection{The model and the question}
+Let $d=2$ or $3$, let $\Lambda=(\Z/L\Z)^d$ with $N=L^d$ sites, where $L\ge4$ is a power of two, and
+\begin{equation}\label{eq:hubbard}
+ H=-\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)+U\sum_xn_{x\uparrow}n_{x\downarrow} .
+\end{equation}
+$E_h$ is the lowest energy with $N-h$ electrons. We say that there are $h$ holes. (We take a power of two, because the proof of the lower bounds divides the torus into cubes of many scales. The upper bounds hold for all multiples of $4$.) Let $J=4/U$ and $R=J^{-1/(d+2)}$, let $a$ be the limit of the largest eigenvalue of $N^{-1}\sum_{\langle x,y\rangle}(\frac14-\boldsymbol S_x\cdot\boldsymbol S_y)$ for spins $\frac12$, and
+\[
+ \rho_*=\Big(\frac{ad}{2K_d}\Big)^{d/(d+2)},\qquad\kappa_d=\Big(1+\frac2d\Big)K_d\,\rho_*^{2/d},\qquad K_2=2\pi,\quad K_3=\tfrac35(6\pi^2)^{2/3} .
+\]
+In \cite{N} it is proved that for every large $U$ there are numbers $m_U$ and $\delta_U>0$ with
+\begin{equation}\label{eq:linear}
+ \lim_{L\to\infty,\ h/N\to\delta}\frac{E_h-E_0+2dh}N=m_U\,\delta\qquad(0\le\delta\le\delta_U),
+\end{equation}
+and that $R^2m_U\to\kappa_d$, $R^d\delta_U\to\rho_*$ as $U\to\infty$. A linear piece of the energy means that two phases can exist next to each other. It does not say if the second phase is one region, or consists of many regions far away from each other, whose number grows with the system. This is the question of this paper.
+
+\subsection{Results}
+Let $B_*$ be the ball around $0$ with the volume $1/\rho_*$ in $\R^d$, $\abs{\partial B_*}$ the area of its surface, and $\sigma_d>0$ the surface tension of \cite{G}. It is defined by a problem in the continuum for a flat piece of the surface, and it does not depend on $U$.
+\begin{theorem}[The energy of the surface]\label{thm:energy}
+Let $d=2$ or $3$. For every $\zeta>0$ there are $U_\zeta$, $h_\zeta$ and $C_\zeta$ such that for every $U\ge U_\zeta$, every $h\ge h_\zeta$ and every $L\ge C_\zeta h^{1/d}R$
+\[
+ \Big|R^2\big(E_h-E_0+2dh-m_Uh\big)-\sigma_d\,\abs{\partial B_*}\,h^{1-1/d}\Big|\le\zeta\,h^{1-1/d} .
+\]
+\end{theorem}
+\emph{$U_\zeta$ does not depend on $h$ and $L$.} For the slope $m_U$ no formula is known at a fixed $U$. The theorem says that with the \emph{exact} slope the rest is the energy of a surface, up to the prescribed accuracy. An error proportional to $h$, however small, is not left.
+
+For the next theorem $\Lambda$ is regarded as a subset of the torus $(\R/L\Z)^d$, and $\abs\cdot$ is the volume there. Choose the places of the electrons at random with their joint law in the given state. The number of the missing electrons in a set is the number of its sites minus the number of the electrons in it.
+\begin{theorem}[One round drop]\label{thm:drop}
+Let $d=2$ or $3$. For every $0<\zeta\le1$ there are $U_\zeta$, $h_\zeta$, $C_\zeta$ and $\zeta'>0$ with the following property. Let $U\ge U_\zeta$, $h\ge h_\zeta$, $L\ge C_\zeta h^{1/d}R$ and $(L/R)^d\le h^{1+1/(4d)}$. Let the torus be divided into cubes $\mathsf c$ whose side is a power of two and lies between $\zeta h^{1/d}R$ and $2\zeta h^{1/d}R$. In every state with $N-h$ electrons and with an energy of at most $E_h+\zeta'R^{-2}h^{1-1/d}$ the following event has a probability of at least $1-\zeta$: there is a ball $B_0$ with the volume $hR^d/\rho_*$ such that, simultaneously for all cubes $\mathsf c$,
+\begin{equation}\label{eq:drop}
+ \Big|\#\{\text{missing electrons in }\mathsf c\}-\rho_*R^{-d}\,\abs{B_0\cap\mathsf c}\Big|\le\zeta\,\rho_*R^{-d}\,\abs{\mathsf c} .
+\end{equation}
+\end{theorem}
+\emph{So the ball is filled with the density $\rho_*R^{-d}$ up to a small relative error in every small cube, and in every small cube outside of the ball nearly no electrons are missing.} The place of $B_0$ depends on the places of the electrons. This is necessary, because a ground state may be invariant under translations. The energy that is allowed is a small part of the energy of the surface. We need an upper bound for $L$ in a statement about all cubes at once, but we do not expect that the exponent $1+\frac1{4d}$ is the best one: in an extremely large crystal the charge of the undoped phase should fluctuate somewhere by the amount that is allowed for one cube. Theorem~\ref{thm:energy} needs no such bound.
+\begin{corollary}[Thermodynamic limit]\label{cor:thermo}
+For every $0<\zeta\le1$ there are $U_\zeta$ and $c_\zeta>0$ such that for every fixed $U\ge U_\zeta$ and every fixed density $0<\delta\le c_\zeta U^{-d/(d+2)}$ the ground states with $h$ holes, $h/N\to\delta$ as $L\to\infty$, have for all large $L$ the property in Theorem~\ref{thm:drop}. The diameter of the ball divided by $L$ converges to $2\,\big(\delta R^d/(\omega_d\rho_*)\big)^{1/d}>0$, where $\omega_d$ is the volume of the unit ball. (This is the ball $B_0$, whose volume is given by the number of the holes. The place of the ball need not converge.)
+\end{corollary}
+This follows from Theorem~\ref{thm:drop}: as $L\to\infty$ we have $h\to\infty$, $L/(h^{1/d}R)$ converges to $(\delta R^d)^{-1/d}$, which is larger than $C_\zeta$ if $c_\zeta$ is small, and $(L/R)^d$ is at most a constant times $h$.
+\emph{So the region that is rich in holes is macroscopic.} For $\delta$ of the order of $\delta_U$ itself we expect a different shape on a torus, since a strip around the torus can have less surface than a ball, and we do not treat this case.
+
+\subsection{What the results do not say}\label{sec:notsay}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item We do not compute $U_\zeta$. The theorems say nothing about values of $U$ like $8$ or $12$, which are typical for models of the copper oxides.
+\item At a fixed $U$ we do not find the limit of the energy of the surface divided by $h^{1-1/d}$ as $h\to\infty$. We show that it is close to $\sigma_d\abs{\partial B_*}$, with a relative error that goes to zero as $U\to\infty$. In the same way the region is close to a ball, with an accuracy that depends on $U$.
+\item Theorem~\ref{thm:drop} is about the number of the missing electrons in cubes, that is, the number of the empty sites minus the number of the doubly occupied ones. Pairs of an empty and a doubly occupied site exist everywhere, also without doping. In every small cube a small fraction of electrons may be missing or added. So ``one drop'' means the distribution of the missing electrons on the scale of these cubes, and not that the empty sites are connected on the scale of the lattice. We do not prove that there is no hole far away from the ball, and we do not find the shape of its surface on small scales.
+\item The direction of the spins may turn slowly in the drop. We do not prove that the drop is one ferromagnet.
+\item We do not know the value of $\sigma_d$, see \cite[Section 1.3]{G} for an upper bound.
+\item The model does not contain the Coulomb repulsion at large distances. In a crystal it prevents a drop of a macroscopic size. In the liquid drop model of nuclear matter, which has such a repulsion, the optimal configurations at low density consist of many droplets of a fixed size \cite{FLS}.
+\end{enumerate}
+
+\subsection{Idea of the proof}\label{sec:idea}
+\emph{The errors.} Trial states and lower bounds for the energy of free holes have errors that are proportional to the volume of the drop. They are small for large $U$, but at a fixed $U$ and for $h\to\infty$ every such error is larger than the energy of the surface. In \cite{J,K,L,M,N} the errors per volume were removed step by step, for the energy per site. Here they have to be small compared with the \emph{surface}.
+
+\emph{The upper bound} (Section~\ref{sec:upper}). The trial state consists of three parts. In the interior of the ball it is the true ground state of the dense phase. By \eqref{eq:linear} its energy per volume belongs exactly to the slope $m_U$, so that only errors at the surface are left. In the surroundings it is the true ground state without holes. Only in a shell, whose thickness depends on $\zeta$ but not on $h$, we use free holes in a slowly turning background of spins, with the optimal surface of \cite{G}. The interior and the surroundings are joined to the shell along random surfaces, with a cost that is a small fraction of the area.
+
+\emph{The lower bound} (Section~\ref{sec:lower}). In \cite{N} the energy of a state is bounded from below by the energy of the contours between full and empty cubes. We first show that on a finite torus the errors are at most a constant times $hR/L$. So a ground state with $h$ holes has contours of a total area of at most $Ch^{1-1/d}$. Near the contours the state is described by an operator for one particle on the lattice. We show that it can be replaced by a state of the continuum, with a loss that is a small fraction of the area. This is the main new step for one particle (Section~\ref{sec:transfer}): we choose a scale such that little energy lies in the frequencies just above it, and keep only the lower frequencies. Then we can use \cite{G} for drops in the continuum: for the energy the lower bound as it stands, and for the shape its proof, for states whose energy is only nearly the lowest one.
+
+\emph{One ball} (Section~\ref{sec:ball}). Two regions far away from each other have more surface than one, because $h\mapsto h^{1-1/d}$ is strictly concave. So nearly all holes lie in one region, and by the result of \cite{G} it is nearly a ball.
+
+\subsection{Related work}
+That the holes of a lightly doped antiferromagnet gather in a part of the crystal was proposed by Visscher \cite{Visscher} for the Hubbard model at strong repulsion, and by Emery, Kivelson and Lin \cite{EKL} for the $t$-$J$ model. We refer to \cite{N} for the history of the question and for other rigorous results on phase separation.
+
+\emph{Quantum models.} In the Falicov--Kimball model one kind of particles does not move. Freericks, Lieb and Ueltschi \cite{FLU} proved that it segregates at large repulsion away from half filling, with an upper and a lower bound of the order of the surface for the energy. Ueltschi \cite{Ueltschi} extended this to small hopping amplitudes of the second kind. Droplets in the ferromagnetic XXZ model were studied by Nachtergaele and Starr \cite{NS} for the chain, and by Fischbacher and Stolz \cite{FS} for general graphs. For $U\to\infty$ and a fixed number of holes in the Hubbard model, one connected region was proved in \cite{VI}, and its round shape for a large number of holes in \cite{G}. In both results $U$ has to be larger than a number that depends on the number of the holes. We know of no earlier proof that nearly all holes of the Hubbard model lie in a single region at a repulsion that does not depend on their number, and, for a model of electrons that all move with the same amplitude, of no earlier result that gives the constant of the surface energy at a fixed coupling up to a small relative error, uniformly in the size of the drop. (In the Ising phase of the XXZ model such a statement is elementary for a large anisotropy $\Delta$: the lowest energy of a given number of overturned spins lies between $1-\frac1\Delta$ and $1$ times the one of the best classical droplet, see \cite[Section 2.5]{FS}.)
+
+\emph{Classical models.} If two phases can exist next to each other and the number of the particles is fixed, one expects a single droplet, whose shape is determined by the surface tension. For the Ising model this was proved by Dobrushin, Koteck\'y and Shlosman \cite{DKS} in two dimensions, and by Bodineau \cite{Bodineau} and by Cerf and Pisztora \cite{CP} in higher dimensions. At low temperature the two phases are close to simple configurations there. The result of \cite{CP} holds in a much larger range of temperatures. For the Hubbard model neither the undoped nor the dense ground state is known at a fixed $U$, and we compare with these states without knowing them.
+
+\medskip
+\noindent\textbf{Notation.} $C,c>0$ are constants that depend only on $d$, unless other parameters are given. They may change from line to line.
+
+
+\section{The upper bound}\label{u:sec}\label{sec:upper}
+We use the class of Hamiltonians and the notation of \cite{N}: lengths in units of $R$, energies in units of $R^{-2}$, $V=(L/R)^d$, the energies $\cE_Y^\mu$ of \cite[(3.2)]{M}, and the exact slope $m_0=R^2m_U$. We write $\cE_Y$ for $\cE_Y^{m_0}$. For the Hubbard model let
+\[
+ S_L(h)=R^2(E_h-E_0+2dh)-m_0h .
+\]
+$\epsilon_R$ denotes numbers that go to zero as $R\to\infty$, if $\zeta$ and all numbers that are chosen before $R$ are fixed. They do not depend on $h$, $\lambda$ and $L$. By $C_\zeta$ we denote constants that depend on $d$ and $\zeta$ only.
+\begin{theorem}\label{u:thm}
+Let $d=2$ or $3$. For every $\zeta>0$ there are $U_\zeta$, $h_\zeta$ and $C_\zeta$ such that for every $U\ge U_\zeta$, every $h\ge h_\zeta$ and every $L\ge C_\zeta h^{1/d}R$ (a multiple of $4$)
+\[
+ S_L(h)\le(\sigma_d+\zeta)\,\abs{\partial B_*}\,h^{1-1/d} .
+\]
+\end{theorem}
+\emph{Idea.} A trial state of free holes in a large ball has an error per volume, which is small for large $U$, but not zero. This would be fatal for $h\to\infty$. So we use free holes only in a shell at the surface, whose thickness depends on $\zeta$ only. In the interior we take the \emph{true} dense ground state, whose energy per volume is exactly zero for the slope $m_0$ in the thermodynamic limit, by \cite[Theorem 1.1]{N}. Outside we take the \emph{true} undoped ground state. All errors belong to the surface.
+
+\subsection{A smooth drop in the continuum}
+Let $\kappa=\kappa_d$, $\alpha=\alpha_d$, $\Gamma_p$, $\rho$, $t$ be as in \cite[Section 2]{G}.
+\begin{lemma}\label{u:lem:drop}
+For every $\zeta>0$ there are a convex polytope $\mathcal W$ with $\abs{\mathcal W}=1/\rho_*$ and numbers $D$, $C_\zeta$, $\lambda_\zeta$, and for every $\lambda\ge\lambda_\zeta$ there are a finite union $O$ of closed cubes of a grid with a side $c_\zeta$, a smooth family $P(x)$ of projections of rank one in $\C^2$ on a neighborhood of $O$, and an operator $\Gamma$ on $L^2(\R^d;\C^2)$ with $0\le\Gamma\le\one_OP$ and a smooth kernel, such that
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item the support of the kernel has a distance of at least $c_\zeta$ from the complement of $O\times O$. All derivatives of $P$ and of the kernel up to the order $4$ are at most $C_\zeta$. $O$ lies in the $D$-neighborhood of $\lambda\mathcal W$, and its boundary has an area of at most $C_\zeta\lambda^{d-1}$,
+\item there is a unit vector $p$ such that $P(x)=P_p$ and $\Gamma(x,x')=\Gamma_p(x,x')$ for all $x,x'\in\lambda\mathcal W$ with a distance of more than $D$ from $\partial(\lambda\mathcal W)$, and these points belong to $O$,
+\item $\int(t-\kappa\rho+a\one_O)\dd x\le(\sigma_d\abs{\partial B_*}+\zeta)\lambda^{d-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the proof of \cite[Proposition 6.1]{G} a state $(\Gamma_\lambda,P_\lambda)$ with $\cX\le(\sigma_d\abs{\partial B_*}+\frac\zeta4)\lambda^{d-1}$ is constructed, for large $\lambda$. It is a sea $\Psi\Gamma_p\Psi$ in $\lambda\mathcal W$ with walls, $\Psi(x)=\min(1,\dist(x,\R^d\setminus\lambda\mathcal W))$, in which congruent copies of \emph{one} cell of the side $2s$ have been put on the faces. We make it smooth. In the proof of \cite[Proposition 2.8]{VI} (the approximation by smooth functions, Steps 1 to 4) one passes from functions $G_l$ of rank one to $\beta P_tG_l$ with a real function $0\le\beta\le1$ and a smooth projection $P_t$, and then to $P_t$ times a mollification. Every step is a local operation: the new functions near a point depend only on the old ones in its neighborhood, and all errors are integrals over the space of local quantities. The same operations, with the same parameters $\epsilon$, $t$ and the same scale of the mollification everywhere, can be applied to the operator $\Gamma_\lambda$, as in \cite[Lemma 2.1, Step 2]{G}: with $T=P_t\,\eta*\beta P_t$, a contraction, we take $\tilde\Gamma=T\Gamma_\lambda T^*$. Up to rigid motions there is only one cell. So we choose the parameters for this cell, before it is repeated, and they serve for all copies and all $\lambda$. Outside of the cells $\Gamma_\lambda$ is the sea, or the sea times a function with the Lipschitz constant $1$. For these the approximation converges uniformly for all $\lambda$, because the kernel of $\Gamma_p$ is smooth. So for given $D$ we can choose the parameters such that the energy in the $D$-neighborhood of $\partial(\lambda\mathcal W)$ increases by at most $\frac\zeta4\lambda^{d-1}$. The set $\{u_t>\frac34\epsilon\}$ without the removed balls is replaced by a finite union of cubes that contains the support in its interior, as in \cite[Proposition 4.2]{VI}.
+
+In the interior $\tilde\Gamma$ is not exactly $\Gamma_p$, because of $\beta$ and of the mollification. Therefore we take
+\[
+ \Gamma=\varphi\tilde\Gamma\varphi+\psi\Gamma_p\psi,\qquad\varphi^2+\psi^2=1,
+\]
+with smooth functions whose gradients are at most $\frac CD$ and vanish outside of the layer of the depths between $\frac D2$ and $D$, $\varphi=1$ outside of $\lambda\mathcal W$ and up to the depth $\frac D2$, and $\psi=1$ at depths of more than $D$. (We regularize the distance from $\partial(\lambda\mathcal W)$, which is not smooth near the edges.) For large $D$ the cells do not reach the depth $\frac D2$, so both operators have the same direction and the same set $O$ where $\varphi\psi\ne0$, and there $\tilde\Gamma$ is invariant under translations with a momentum distribution between $0$ and $\one(k^2<\kappa)$. Its excess per volume is not negative, and it is replaced by the one of $\Gamma_p$, which is zero. By \cite[(2.4)]{G} the energies add up, and by \cite[(2.3), (2.5)]{G} the change of $\varphi,\psi$ costs at most $\frac CD\lambda^{d-1}$. We choose $D$ first, and then $\epsilon$, $t$ and the scale of the mollification.
+\end{proof}
+
+\subsection{Free holes that carry dipoles}
+Let $\Omega_R=RO\cap\Z^d$. For a state without doublons on a set of sites that contains $\Omega_R$ let $k_{xy}=\langle\sT_{xy}\rangle$ be the kinetic energy of a bond.
+\begin{lemma}\label{u:lem:dress}
+Let $O$, $P$, $\Gamma$ be as in Lemma~\ref{u:lem:drop}, and $\xi>0$. For large $R$, depending on $\zeta$ and $\xi$ but not on $\lambda$, there is a state $\Phi_\lambda$ of $\Omega_R$ without doublons and with a random number of holes such that
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item for every union $Y$ of cubes of side $1$ of a grid
+\[
+ R^2\sum_{\langle x,y\rangle\subset RY}k_{xy}\le\int_{Y}\big(t+\xi\,\cD_2\big)\dd x+\epsilon_R\abs{Y\cap O^1},\qquad\Big|\langle h_{RY}\rangle-\int_Y\rho\dd x\Big|\le\epsilon_R\abs{Y\cap O^1} ,
+\]
+where $O^1$ is the union of the cubes of the grid that meet $O$, and $\cD_2$ is the density in \cite[Section 2.1]{G},
+\item there are no holes at a distance of at most $\frac12c_\zeta R$ from the complement of $\Omega_R$,
+\item let $\Phi_p$ be the state of the infinite lattice in which all spins have the direction that belongs to $P_p$, and the holes are free fermions with the Fourier multiplier $\one(k^2<\kappa R^{-2})$ as one-particle density matrix. In the set of the sites $Rx$, where $x\in\lambda\mathcal W$ has a distance of more than $D+1$ from $\partial(\lambda\mathcal W)$, the states $\Phi_\lambda$ and $\Phi_p$ have the same restriction.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{The one-particle density matrix.} Let $\Gamma_R(x,y)=R^{-d}\Gamma(x/R,y/R)$ on $\ell^2(\Omega_R;\C^2)$. The operator $\psi\Gamma_p\psi$ gives $\psi$ times the projection $\one(k^2<\kappa R^{-2})P_p$ times $\psi$, which is at most $\psi^2P_p$. The operator $\tilde\Gamma$ has the form $T\Gamma_\lambda T^*$, where $T$ contains the convolution with a smooth function $\eta$. For $f\in\ell^2$ let $\delta_f=R^{-d/2}\sum f(x)\delta_{x/R}$. We have $\norm{\eta*\delta_f}^2\le(1+\epsilon_R)\norm f^2$, because $\sum_{m\in\Z^d}\abs{\hat\eta(k+2\pi Rm)}^2\le1+\epsilon_R$. So $\tilde\Gamma_R\le(1+\epsilon_R)P(\cdot/R)$. We divide the part of $\Gamma_R$ that comes from $\varphi\tilde\Gamma\varphi$ by $1+\epsilon_R$, and call the new operator $\Gamma_R$ again. Then $0\le\Gamma_R\le P(\cdot/R)$, and in the interior nothing has been changed.
+
+\emph{The state.} We choose unit vectors $\chi_y$ for which $\bar\chi_y$ lies in the range of $P(y/R)$, as in \cite[Proposition 4.2]{VI}, and write $\Gamma_R(x,y)=\bar\chi_x\,\gamma(x,y)\,\bar\chi_y^*$ with $0\le\gamma\le1$. The free fermions without spin with the one-particle density matrix $\gamma$ are a mixture of Slater determinants $g(X)$. For a configuration $X=\{x_1,\dots,x_n\}$ let
+\[
+ u_X=\prod_{k=1}^n\frac{1+\frac{\Theta_k(X)}R\sum_{a}\sum_{0<\abs z\le b}q_a(z)\tau^a_{x_k+z}}{\big(1+\frac{\Theta_k(X)^2}{R^2}\sum_z\norm{\sum_aq_a(z)\chi_{x_k+z,a}}^2\big)^{1/2}}\bigotimes_{y\in\Omega_R\setminus X}\chi_y,\qquad\Theta_k(X)=\prod_{i\ne k}\vartheta\big(\abs{x_i-x_k}/b\big),
+\]
+with $q_a$, $\tau^a_y$, $\chi_{y,a}$, $\vartheta$ from \cite[Section 4]{VI}, and with $q$ from Lemma 4.1 there for $\xi$ in place of the small number in this lemma. $\vartheta=0$ on $[0,8]$. So the dipole of a hole appears only if there is no other hole at a distance of less than $8b$. The dipoles act on disjoint sets of spins, the turned spins are orthogonal to the other ones, and \emph{$u_X$ is a unit vector for every $X$.} The map $\ket X\mapsto\ket X\otimes u_X$ is an isometry. We apply it to the free fermions. \emph{So no norm has to be estimated, for any number of holes, and the positions of the holes in $\Phi_\lambda$ are exactly those of the free fermions.} This gives (b), since the kernel of $\Gamma$ vanishes near the boundary of $O$. Where $P=P_p$ is constant, all $\chi_{y,a}$ are zero, there are no dipoles, and this gives (c), because the restriction of a state of free fermions to a set is determined by the restriction of $\gamma$. (Dipoles of holes at a depth of less than $D$ do not reach the depth $D+1$ for large $R$.)
+
+\emph{One bond.} Let $y=x+\boldsymbol e_c$, and let $X=\hat X\cup\{x\}$, $X'=\hat X\cup\{y\}$. As in \cite[Section 4]{VI} $k_{xy}$ is the mean over the determinants of the sum over $\hat X$ of $\norm{g(X')u_{X'}-g(X)U_{yx}u_X}^2$. If $y\in\hat X$, then $g(X')=0$. (A configuration with holes at $x$ and $y$ appears twice in these sums, once for each of its holes, as in $\sT_{xy}$.) \emph{For every $\hat X$ the vectors $u_{X'}$ and $U_{yx}u_X$ have a common factor}, the product of the normalized dipoles of all holes of $\hat X$ at a distance of more than $18b$ from $x$ and of the other spins at a distance of more than $20b$. This is a unit vector, and it drops out of the norm. What is left are vectors of the spins at a distance of at most $20b$ from $x$, with the dipoles of at most $C_b$ holes. In the following $u_{X'}$ and $U_{yx}u_X$ are these local factors, and a component with a turned spin is one with a turned spin in them. \emph{So the number of all other holes plays no role.} The components without a turned spin contribute, up to an error that comes from the denominators, at most
+\begin{equation}\label{u:eq:P}
+ \sum_{\hat X}\big|g(X')-\ip{\chi_x}{\chi_y}g(X)\big|^2=\gamma(x,x)\abs{\ip{\chi_x}{\chi_y}}^2+\gamma(y,y)-2\re\big[\ip{\chi_x}{\chi_y}\gamma(x,y)\big],
+\end{equation}
+where $\gamma(x,y)$ has the order of the arguments that belongs to $\overline{g(X')}g(X)$. This is an identity for free fermions, for any number of them. The denominators of $X$ and $X'$ are $1+O(R^{-2})$. If no point of $\hat X$ has a distance of at most $18b$ from $x$, the factors that belong to the moving hole differ by $C_\zeta R^{-3}$, and there are no others. The components with a turned spin are for such $\hat X$ exactly those in \cite[Section 4]{VI}, (ii) and (iii): one hole, whose surroundings contain no other hole. Their squares give at most
+\[
+ (\alpha+\xi)\,R^{-2}\sum_{\hat X}\abs{g(X)}^2\norm{\chi_{x,c}}^2+C_\zeta R^{-3}\sum_{\hat X}\big(\abs{g(X)}^2+R^2\abs{g(X')-\ip{\chi_x}{\chi_y}g(X)}^2\big)
+\]
+after the sum over the directions $c$ of the bonds at $x$ and the shift of the places as there. If $\hat X$ contains a point $z$ with $\abs{z-x}\le18b$, then $u_{X'}$ and $U_{yx}u_X$ differ from the vectors without dipoles by at most $C_bR^{-1}$. So these $\hat X$ contribute, in addition to their terms in \eqref{u:eq:P}, at most $C_bR^{-1}$ times these terms plus
+\begin{align*}
+ C_bR^{-1}\sum_{\hat X\ni z,\ \abs{z-x}\le18b}\big(\abs{g(X)}^2+\abs{g(X')}^2\big)&\le C_bR^{-1}\sum_{\abs{z-x}\le18b}\big(\gamma(x,x)\gamma(z,z)+\gamma(y,y)\gamma(z,z)\big)\\
+ &\le C_bR^{-1-2d},
+\end{align*}
+because the probability to find two free fermions at two places is at most the product of the densities. There are at most $CR^d$ bonds per volume, and we multiply with $R^2$. So the errors are at most $\epsilon_R$ per volume.
+
+\emph{The sum.} The kernel of $\Gamma$ and $P$ are smooth with bounds that do not depend on $\lambda$. So $R^2$ times the sum of \eqref{u:eq:P} over the bonds in $RY$ is a Riemann sum for $\int_Y\sum_l\nu_l\abs{P\nabla G_l}^2$, and $\gamma(x,x)\norm{\chi_{x,c}}^2$ gives $\int_Y\cD_2$. Here $t=\sum_l\nu_l\abs{P\nabla G_l}^2+\alpha\cD_2$. The error is at most $\epsilon_R$ per volume, and zero in cubes that do not meet $O$.
+\end{proof}
+
+\subsection{The true dense state in the interior}
+Let $\nu>0$ be small, depending on $\zeta$, and $\rho_0=(1-\nu)\rho_*$. Let $\Lambda'$ be a torus with a very large side $L'$, and $\Phi_0$ a ground state on $\Lambda'$ with the charge $h'$, $h'/V'\to\rho_0$. By \cite[Theorem 7.1]{N}
+\begin{equation}\label{u:eq:dense}
+ \cE_{\Lambda'}(\Phi_0)=o(1)V'\qquad(L'\to\infty) .
+\end{equation}
+\emph{So in the limit the energy per volume is exactly zero, at a fixed $U$.} For every size $\lambda$ of a drop we choose $L'$ so large that the error $o(1)\lambda^d$ is small compared with $\lambda^{d-1}$. The numbers $\nu_\emptyset(\Phi_0^\circ)$ and $\nu_*(\Phi_0^\circ)$ of \cite[Section 7]{M} are at most $2\nu$ and $C_{w,\eta}\,s_1^{-2}+\epsilon_R$ for large $s_1$, see \cite[Section 8.2]{M}. (The term with $s_1^{-2}$ occurs only for $d=2$, see the proof of \cite[Proposition 7.3]{K}.)
+\begin{lemma}\label{u:lem:inside}
+For every $\zeta>0$ there are $U_\zeta$, $C_\zeta$ such that for $U\ge U_\zeta$ and $\lambda\ge C_\zeta$ there are a set $O$ as in Lemma~\ref{u:lem:drop} and a state $\Xi$ of $\Omega_R$, without defects at a distance of at most $\frac12c_\zeta R$ from the complement of $\Omega_R$, with
+\[
+ \cE_O(\Xi)\le(\sigma_d\abs{\partial B_*}+4\zeta)\lambda^{d-1},\qquad\E\big|q-\lambda^d\big|\le\zeta\lambda^d ,
+\]
+where $q$ is the charge in $\Omega_R$, and $\E$ the mean over its law in $\Xi$. (For $Y\subset\R^d$ we write $\cE_Y$ for $\cE_{RY\cap\Z^d}$.)
+\end{lemma}
+\begin{proof}
+\emph{Step 1, joining.} We put $\Omega_R$ into $\Lambda'$, with an arbitrary state without defects outside of it, and $\Phi_\lambda$ from Lemma~\ref{u:lem:dress} in it. Let $s_1$, $w$ be as in \cite[Proposition 7.1]{M}, and let $O'$ be the union of the cubes of the grid of side $s_1$ in $\lambda\mathcal W$ that have a distance of more than $D+10s_1$ from $\partial(\lambda\mathcal W)$. For the numbers $n_{O'}$ of the cubes near its boundary we have $s_1^{d-1}n_{O'}\le C\lambda^{d-1}$ for large $\lambda$, \emph{where $C$ does not depend on $\zeta$, $w$ and $s_1$.} Let $I$ be the random set near $O'+\tau$, $\cL$ the layer and $I'$ the region behind it, as in \cite[Section 7]{M}. We use the state that is constructed there, with $\Phi_0$ in $I$ and with $\Phi_\lambda$ in $I'$. It has the restrictions of $\Phi_0$ to $I$, with all its doublons, and of $\Phi_\lambda$ to $I'$, except that near the hot cubes all defects in $I$ at a distance of at most $4$ from the surface are removed, see \cite[Section 7, (5)]{M}. This is contained in the price, and it changes the charge in the mean by at most $C_{s_1}\lambda^{d-1}$. In the proof of \cite[Proposition 7.1]{M} the energy of the new state $\Xi'$ is estimated \emph{from above} for two arbitrary states, namely by the sum of the energies in $I$ and $I'$ and of the prices, see \cite[Lemma 13.2]{J} and its form for $d=2$ in \cite[Section 6]{K}. Only then a lower bound for the energy of $\Xi'$ is inserted, which we do not need.
+
+\emph{The price of $\Phi_0$.} We take the mean over the translations of $\Phi_0$. As for the second state in \cite[Proposition 7.1]{M} the price is at most
+\[
+ \Big(\frac{C_1}w+C_1\nu_\emptyset(\Phi_0^\circ)+C_w\nu_*(\Phi_0^\circ)+\epsilon_R\Big)s_1^{d-1}n_{O'} ,
+\]
+including the term with the doublons of $\Phi_0$ at $\partial I$. \emph{The price of $\Phi_\lambda$.} The construction uses only the restriction of the second state to the cubes at a distance of at most $5s_1$ from the boundary of $O'$. There $\Phi_\lambda$ is equal to $\Phi_p$ by Lemma~\ref{u:lem:dress}(c). On $\Lambda'$ let $\Phi'_p$ be the free holes in a set of parallel spins with the one-particle density matrix $\one(k^2<\kappa R^{-2})$ for the momenta $k$ of the torus. Its restriction to a fixed bounded set converges to the one of $\Phi_p$ as $L'\to\infty$. This state is invariant under translations, its energy per volume is at most $\epsilon_R+o(1)$, since $\abs{m_0-\kappa}\le\epsilon_R$, and the numbers $\nu_\emptyset$ and $\nu_*$ are at most $\epsilon_R$ for it. So the price of $\Phi_\lambda$ is at most $(\frac{C_1}w+\epsilon_R)s_1^{d-1}n_{O'}$, by the same estimate.
+
+\emph{The energies.} By \eqref{u:eq:dense} and \cite[Section 7, (6)]{M} the mean of $\cE_I(\Phi_0)$ over the translations is at most $o(1)\abs{I}+\epsilon_Rs_1^{d-1}n_{O'}$. For $I'\cap O$ we use Lemma~\ref{u:lem:dress}(a), where the sets $Y$ can also have sides that are not integers. The exchange energy $-JP_{xy}$ is not positive, $\abs{a_0-a}\le\epsilon_R$ and $\abs{m_0-\kappa}\le\epsilon_R$, and the operators $Z'$, $Z''$ cost at most $\epsilon_R$ per volume. So
+\[
+ \cE_{I'\cap O}(\Phi_\lambda)\le\int_{I'\cap O}\big(t+\xi\cD_2-\kappa\rho+a\one_O\big)\dd x+\epsilon_R\abs{I'\cap O} .
+\]
+The volume of $I'\cap O$ is at most $C(D+s_1)\lambda^{d-1}$. At depths of more than $D$ the state $\Gamma$ is $\Gamma_p$, for which $t-\kappa\rho+a=0$ and $\cD_2=0$. So the integral is the one over the whole space, and at most $(\sigma_d\abs{\partial B_*}+\zeta)\lambda^{d-1}+\xi C_\zeta\lambda^{d-1}$. We choose first $w$ and $\nu$ such that $C(\frac{C_1}w+2C_1\nu)\le\frac\zeta2$, then $s_1$, also so large that $C\,C_wC_{w,\eta}\,s_1^{-2}\le\frac\zeta8$, and $\xi$, then $R$ large, and at last $L'$ large depending on $\lambda$. So for at least one translation and one set $I$ the energy is at most $(\sigma_d\abs{\partial B_*}+3\zeta)\lambda^{d-1}$. We come back to this choice in Step 2.
+
+\emph{Step 2, the charge.} The number of the holes in $\cL$ and in $I'\cap O$ is in the mean at most $C_{\zeta,w,s_1}\lambda^{d-1}$, which is small compared with $\lambda^d$ for large $\lambda$. The mean of the charge $q_I$ of $\Phi_0$ in $I$ over the translations is $\rho_0\abs I$, up to $\epsilon_R\lambda^{d-1}$. We claim that for large $U$ and $\lambda$, in the mean over the translations,
+\begin{equation}\label{u:eq:notmore}
+ \E\big(q_I-(1+\nu)\rho_*\abs I\big)_+\le\nu\rho_*\abs I .
+\end{equation}
+Then $\E\abs{q_I-\rho_*\abs I}\le\big((1+\nu)\rho_*\abs I-\E q_I\big)+2\E(q_I-(1+\nu)\rho_*\abs I)_++\nu\rho_*\abs I\le C\nu\abs I$. Since $\abs{\lambda\mathcal W}\rho_*=\lambda^d$ and $\abs{\lambda\mathcal W\setminus I}\le C_{\zeta,w,s_1}\lambda^{d-1}$, the second claim of the lemma holds in the mean with $C\nu$ in place of $\zeta$. Let $\Sigma_*=\sigma_d\abs{\partial B_*}$. The energy $\cE_O(\Xi)$ is in the mean at most $(\Sigma_*+3\zeta)\lambda^{d-1}$, and at least $-\epsilon_R\lambda^{d-1}$ for \emph{every} translation, see \eqref{u:eq:below}. By Markov's inequality it is at most $(\Sigma_*+4\zeta)\lambda^{d-1}$ with a probability of at least $\zeta/(\Sigma_*+4\zeta+\epsilon_R)$. The second property fails with a probability of at most $C\nu/\zeta$, for large $\lambda$. This is smaller, if $\nu$ is small depending on $\zeta$. So there is a translation with both properties.
+
+\emph{Proof of \eqref{u:eq:notmore}.} We claim that for large $U$, for all $\rho\in[-R^d,R^d]$,
+\begin{equation}\label{u:eq:steep}
+ E(\rho)-m_0\rho\ge c_\nu\big(\rho-(1+\tfrac\nu2)\rho_*\big)_+ .
+\end{equation}
+This is the argument in the proof of \cite[Corollary 1.2]{L}. Let $\rho_1=(1+\frac\nu2)\rho_*$, $\delta=\rho_1R^{-d}$, and let $U'=U/(1+\theta)$ with $0<\theta\le1$. The energy per site of the Hubbard model at a fixed density does not decrease with $U$. At half filling it is $-(a+\epsilon_R)J$ for $U$ and $-(a+\epsilon_R)(1+\theta)J$ for $U'$, and by the lower bound in \cite[Theorem 1.1]{V}, which holds for all densities, the energy of the holes for $U'$ is at least $(\kappa-\epsilon_R)\rho_1(1+\theta)^{2/(d+2)}J$ per site. So for $U$
+\[
+ E(\rho_1)-\kappa\rho_1\ge\kappa\rho_1\big((1+\theta)^{2/(d+2)}-1\big)-a\theta-\epsilon_R\ge\frac{2\kappa}{d+2}(\rho_1-\rho_*)\,\theta-C\theta^2-\epsilon_R ,
+\]
+because $a=\frac2{d+2}\kappa\rho_*$. For a small $\theta$ that depends on $\nu$, and then for large $U$, the right side is at least a number $2c'_\nu>0$, so $E(\rho_1)-m_0\rho_1\ge c'_\nu$. The function $E(\rho)-m_0\rho$ is convex, not negative, and zero at $\rho=0$. So for $\rho\ge\rho_1$ it is at least $c'_\nu\rho/\rho_1$, and \eqref{u:eq:steep} follows.
+
+We divide $\Lambda'$ into cubes $Q$ of a side $\ell$ and take the mean over the translations. For a cube we remove all defects at a distance of at most $2$ from its boundary, as in Step 1 of the proof of \cite[Proposition 6.1]{M}, which costs at most $C\ell^{d-1}$ in the mean, and put translates of this state on all cubes of a large torus. The bonds and the sets $S$ that cross the boundaries cost at most $\epsilon_R\ell^{d-1}$. Since the state is a mixture of states with fixed charges $n$, the energy in $Q$ is at least $\sum_n\mathsf p_n\abs Q(E(\frac n{\abs Q})-m_0\frac n{\abs Q})-\epsilon_R\ell^{d-1}$. The sum over all $Q$ of the energies in $Q$ is at most $\cE_{\Lambda'}(\Phi_0)+\epsilon_R\ell^{-1}V'$, since the bonds that are left out have $\sT_{xy}\ge-(\sD_x+\sD_y)$ and $J\langle P_{xy}\rangle\le J$. So \eqref{u:eq:dense} and \eqref{u:eq:steep} give
+\[
+ c_\nu\,\E\Big(\frac n{\abs Q}-\big(1+\tfrac\nu2\big)\rho_*\Big)_+\le\frac C\ell+\epsilon_R+o(1) .
+\]
+The defects that were removed are in the mean at most $\frac C\ell\abs Q$. So for $\ell$ and then $U$ large the claim holds for the cubes $Q$. $I$ is a union of such cubes up to a set with a volume of at most $C_{s_1}\ell\lambda^{d-1}$, and the function $(\cdot)_+$ is convex.
+\end{proof}
+
+\subsection{Every sector of a drop has nearly a positive energy}
+\begin{lemma}\label{u:lem:below}
+Let $O$ be a finite union of cubes of a grid with a side $c_\zeta$ whose boundary has an area of at most $C_\zeta\lambda^{d-1}$, and let $\Xi$ be a state of $\Omega_R$ with the charge $n\in\Z$ without defects at a lattice distance of at most $s_0$ from the complement. Then
+\begin{equation}\label{u:eq:below}
+ \cE_O(\Xi)\ge-\epsilon_R\lambda^{d-1} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Lambda''$ be a very large torus, which we divide into cubes $Q$ of one side, so large that a translate of $O$ fits into each of them. Let $\Psi''$ be the ground state of $\Lambda''$ with the charge zero. We remove the defects of $\Psi''$ at distances of at most $2$ from the translates of $O$, as in the proof of \cite[Proposition 6.1]{M}, restrict it to the complement of these translates, and put $\Xi$ into each of them. The energy of the new state $f$ is at most
+\[
+ M\cE_O(\Xi)+\cE_{\Lambda''\setminus\bigcup O}(\Psi'')+M\epsilon_R\lambda^{d-1},
+\]
+where $M$ is the number of the cubes $Q$. In the mean over the translations of $\Psi''$ the second term is at most $o(1)V''+M\epsilon_R\lambda^{d-1}$. On the other hand $f$ is a mixture of states with charges $h$, and $\cE_{\Lambda''}(f)\ge\min_h\big(E(h/V'')-m_0h/V''\big)V''-o(1)V''\ge-o(1)V''$, because $m_0$ is the slope of $E$ at zero from the right, and $E$ is convex. We divide by $M$ and let $L''\to\infty$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{u:thm}}
+\emph{Step 4, the first drop.} Let $\zeta'$ be small depending on $\zeta$. We use Lemma~\ref{u:lem:inside} with $\zeta'^2$ in place of $\zeta$ and with $\lambda^d=(1-2\zeta')h$. The state $\Xi$ commutes with the charge $q$. Let $\Xi_n$ be its component with $q=n$ and $\mathsf p_n$ the probability. By Markov's inequality the $n$ with $\abs{n-\lambda^d}\le\zeta'\lambda^d$ have together a probability of at least $1-\zeta'$. By Lemma~\ref{u:lem:below} the other ones contribute at least $-\epsilon_R\lambda^{d-1}$ to the energy. So there is an $n_1$ with
+\[
+ (1-4\zeta')h\le n_1\le h,\qquad\cE_{O_1}(\Xi_{n_1})\le\frac{\sigma_d\abs{\partial B_*}+5\zeta'^2}{1-\zeta'}\,h^{1-1/d} .
+\]
+
+\emph{Step 5, further drops.} For $h-n_1$ holes we choose a second drop, then a third one, and so on. For $m$ holes that are left we use Lemma~\ref{u:lem:inside} with $\zeta'$ in place of $\zeta$ and $\lambda^d=(1-2\zeta')m$. With a probability of at least $\frac12$ the charge differs from $\lambda^d$ by at most $2\zeta'\lambda^d$, so it lies between $(1-4\zeta')m$ and $m$. With Lemma~\ref{u:lem:below} for the other values one of these charges has at most the energy $C\,m^{1-1/d}$, where $C$ depends only on $d$. After $i$ drops there are at most $(4\zeta')^ih$ holes left. The $i$-th drop costs at most $C((4\zeta')^{i-1}h)^{1-1/d}$, so all drops except for the first one cost at most $C\zeta'^{1-1/d}h^{1-1/d}$. We stop after $k_0$ steps, where $k_0$ depends on $\zeta'$ and $h$, when at most $\zeta'h^{1-1/d}$ holes are left. If $h$ is large, all drops have $\lambda\ge C_{\zeta'}$, and the lemmas can be used. The sets $O_1,\dots,O_{k_0}$ get distances of at least one from each other in a cube of the side $Ch^{1/d}$ in $\Lambda$. The sum of the areas of their boundaries is at most $C_{\zeta'}h^{1-1/d}$. Let $r=h-\sum n_i$, so $0\le r\le\zeta'h^{1-1/d}$. We put these holes into a cube $O_{\rm r}$ with the volume $1+2r/\rho_*$, with parallel spins, without doublons, and without holes at a lattice distance of at most $s_0$ from the boundary. This costs at most $C(1+r)$.
+
+\emph{Step 6, the undoped surroundings.} Let $B$ be the union of these sets, $A=\Lambda\setminus B$, and $\Psi_0$ the ground state on $\Lambda$ with $N$ electrons. We remove its defects near the boundary of $A$ as in the proof of \cite[Proposition 6.1]{M} and restrict it to $A$. Let $\Psi_A$ be the result. In the mean over the translations of $\Psi_0$ by $4\Z^d$ we have, as there and with Lemma~\ref{u:lem:torus},
+\begin{equation}\label{u:eq:around}
+ \cE_A(\Psi_A)\le\frac{\abs A}V\,\cE_\Lambda(\Psi_0)+\epsilon_Rh^{1-1/d}\le\cE_\Lambda(\Psi_0)+\epsilon_Rh^{1-1/d},
+\end{equation}
+because $\abs B\le Ch$ and $\cE_\Lambda(\Psi_0)\ge-\epsilon_R(L/R)^{d-1}$. By Lemma~\ref{u:lem:cut} the charge $q_A$ of $\Psi_A$ satisfies, in the mean over the translations,
+\begin{equation}\label{u:eq:qA}
+ (1+R^2U)\,\E\abs{q_A}\le\epsilon_Rh^{1-1/d} .
+\end{equation}
+We fix a translation for which $\cE_A(\Psi_A)+CR^2(1+U)\E\abs{q_A}$, with the constant $C$ of Step 7, is not larger than its mean over the translations.
+
+\emph{Step 7, the charge of the surroundings.} We change $\Psi_A$ such that its charge is exactly zero. It is a mixture of states with fixed charges $q$, and we treat each of them. \emph{The following works for every value of $q$.} Let $A^\circ$ be the set of the sites of $A$ that have a lattice distance of more than $s_0$ from the boundary. At the other sites of $A$ there is one electron, so $q$ is the charge in $A^\circ$. Let $q>0$. We choose sites of $A^\circ$ one after the other, at random among those that have not been used. We measure if there is a hole, a single electron or a doublon. A hole is replaced by an electron with spin up, a single electron by a doublon, and a doublon is left. We stop when the charge has decreased by $q$. The operations at the used sites do not change the law of the configuration at the other ones, so the number of the used sites can be calculated as if the configuration of the holes and the doublons were given at the beginning. Let $m=\#A^\circ$, and let $m'$ be the number of the sites of $A^\circ$ without a doublon. Since there are $q$ more holes than doublons, $m'\ge\frac12(m+q)\ge q$. So the procedure ends, and the mean number of the used sites is $q\,\frac{m+1}{m'+1}\le2q$. For $q<0$ we exchange the roles of the holes and the doublons. The operation at one site is given by operators $K_i$ with $\sum_iK_i^*K_i=1$ that act only at this site and are even or odd there. So they commute, up to a sign that cancels, with the other terms of $\sH$, which are even. Only the terms whose sets contain this site change, and their norms add up to at most $C(1+U)$. So the energy increases in the mean by at most $CR^2(1+U)\abs q$, and by \eqref{u:eq:qA} the new state $\Psi_A'$ satisfies
+\[
+ \cE_A(\Psi_A')\le\cE_\Lambda(\Psi_0)+\epsilon_Rh^{1-1/d},\qquad\text{with the charge zero.}
+\]
+
+\emph{Step 8, the end.} We take the product of $\Psi_A'$, of the drops $\Xi_{n_i}$ in $O_i$, and of the state with $r$ holes in $O_{\rm r}$. Its charge is $h$. There are no defects near the boundaries. So the kinetic energy of the bonds that cross them and the terms $Z'$ of the sets that cross them are zero, the exchange energy of these bonds is not positive, and the sets with $Z''$ cost at most $\epsilon_RC_{\zeta'}h^{1-1/d}$. Together
+\[
+ S_L(h)\le\cE_\Lambda(\text{new state})-\cE_\Lambda(\Psi_0)\le\big(\sigma_d\abs{\partial B_*}+C\zeta'^{1-1/d}+\epsilon_R\big)h^{1-1/d}
+\]
+for large $h$. We choose $\zeta'$ and then $U$. \qed
+
+\subsection{The finite torus}
+\emph{In this section $\sH$ is the transformed Hubbard Hamiltonian.} We prove first the lower bound in Lemma~\ref{u:lem:torus}, then Lemma~\ref{u:lem:cut}, which uses only this lower bound, and at last the upper bound in Lemma~\ref{u:lem:torus}. Here $L/R\ge1$ is arbitrary, $l=L/R$, and $\sG$, $E_\sG$ are as in \cite[Section 4]{N} for $\mu=m_0$, so $\cE_\Lambda(f)=R^2\ip f{\sG f}-R^2e_0N$.
+\begin{lemma}\label{u:lem:torus}
+There is a constant $C$, which depends only on $d$, such that for large $U$ and every state $f$ with a charge $h\in[-N,N]$
+\begin{equation}\label{u:eq:torusbelow}
+ \cE_\Lambda(f)\ge-\epsilon_Rl^{d-1}-\frac Cl\max(h,0) .
+\end{equation}
+For the ground state $\Psi_0$ with the charge zero $\abs{\cE_\Lambda(\Psi_0)}\le\epsilon_Rl^{d-1}$.
+\end{lemma}
+\begin{proof}
+By the symmetry between electrons and holes the lowest energy of the Hubbard model with $N+n$ electrons is the one with $N-n$ electrons plus $Un$. So for a charge $-n<0$ the lowest value of $\cE_\Lambda$ is the one for the charge $n$ plus $2m_0n+R^2(U-4d)n$, and it is enough to prove \eqref{u:eq:torusbelow} for $h\ge0$. Let $f$ be a ground state in the sector. By \cite[(3.3)]{M} we have $\langle D_\Lambda\rangle_f\le CR^{-2}U^{-1}l^d$, or the claim is trivial. We cut the torus open at $d$ planes, one for each direction, at random places, and remove the defects at distances of at most $2$ from them, as in Step 1 of the proof of \cite[Proposition 6.1]{M}. This costs in the mean at most $\frac Cl\langle h_\Lambda+D_\Lambda\rangle_f+\epsilon_Rl^{d-1}$, where $\langle h_\Lambda\rangle=h+\langle D_\Lambda\rangle$. The bonds that are cut have $\sT_{xy}\ge-(\sD_x+\sD_y)$ and $J\langle P_{xy}\rangle\le J$, and there are $CR^{d-1}l^{d-1}$ of them. So they cost at most $CR^2JR^{d-1}l^{d-1}=\frac CRl^{d-1}$, up to the doublons. We put the box periodically into a very large torus. The sets $S$ that cross the planes cost at most $\epsilon_Rl^{d-1}$ for every box. The new state is a mixture of states with fixed charges, and its energy is at least $-o(1)$ per volume, because $E(\rho)\ge m_0\rho$ for all $\rho$. This is \eqref{u:eq:torusbelow}.
+
+For the upper bound let $\Psi''$ be the ground state with the charge zero on a very large torus $\Lambda''$, and let this torus be divided into boxes of the side $L$. We remove the defects at a distance of at most $2$ from the planes between the boxes, as above, and correct the charge $q_Q$ of every box $Q$ in this box, as in Step 7 of the proof of Theorem~\ref{u:thm}, which works for every value of the charge. Let $M$ be the number of the boxes. By Lemma~\ref{u:lem:cut}(b), \emph{whose proof uses only the lower bound \eqref{u:eq:torusbelow}}, this costs in the mean over the boxes at most
+\[
+ \frac{CR^2U}M\,\E\sum_Q\abs{q_Q}\le C\varepsilon\,l^{d-1}+\frac CM\big(\cE_{\Lambda''}(\Psi'')+\epsilon_R(L''/R)^{d-1}\big) ,
+\]
+and for fixed $R$ and $l$ the last term goes to zero as $L''\to\infty$, since $\cE_{\Lambda''}(\Psi'')=o(1)V''$ by the definition of $e_0$. In the mean over the translations and the boxes we get a state in one box with the charge zero, without defects near its boundary, up to those that Step 7 has put there at a distance of at least $s_0$, and with an energy of at most $\epsilon_Rl^{d-1}$. We put this box back into $\Lambda$.
+\end{proof}
+
+\begin{lemma}[Pairs that are cut]\label{u:lem:cut}
+Let $B\subset\Lambda$ be a union of boxes, $\#B$ the number of its sites and $\#\partial B\ge1$ the number of the bonds between $B$ and $A=\Lambda\setminus B$. Let $\Psi_0$ be the ground state with the charge zero. Let $G_B$ be the number of the sites at a distance of at most $3R$ from these bonds.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item In the mean over the translations of $\Psi_0$ by $4\Z^d$ the charge $q_A$ of the state $\Psi_A$ satisfies
+\[
+ \E\abs{q_A}\le\frac CU\Big[\varepsilon J\,(\#\partial B+G_B)+\frac{\#B+\#\partial B+G_B}N\,R^{-2}\delta\Big],\qquad\delta=\cE_\Lambda(\Psi_0)+\epsilon_Rl^{d-1} .
+\]
+The same bound holds for the charge in $B$, if the defects near the boundary are removed in $B$.
+\item Let $\Lambda$ be divided into boxes $Q$ of a side $l'R$, $1\le l'\le l$. We remove the defects of $\Psi_0$ at a distance of at most $2$ from the planes between the boxes, and $q_Q$ is the charge in $Q$ after that. In the mean over the translations
+\[
+ \E\sum_Q\abs{q_Q}\le\frac CU\Big[\varepsilon J\,\frac N{l'}+R^{-2}\delta\Big] .
+\]
+\end{enumerate}
+\end{lemma}
+\emph{The area of the boundary in units of $R$ is $R^{1-d}\#\partial B$, and $R^2J=R^{-d}$. The sets $B$ in Step 6 consist of cubes of a side that depends only on $\zeta'$, so $G_B\le C_{\zeta'}R\,\#\partial B$. So $R^2U\,\E\abs{q_A}$ is at most $C_{\zeta'}\varepsilon$ times this area plus $C_{\zeta'}\frac{\#B+R\#\partial B}N\,\delta$. If $\delta\le\epsilon_Rl^{d-1}$, the second term is at most $\epsilon_Rl^{-1}$ times the volume of $B$ and of its neighborhood, in units of $R$.}
+\begin{proof}
+\emph{Step a, the inequality of \cite[Proposition 4.1]{N} on a finite torus.} In its proof the only property of $E_\sG$ is $\sum_R\ip{F_Rf}{(\sG-E_\sG)F_Rf}\ge0$. Now $f=\Psi_0$, and $F_Rf$ has the charge $\#R$. By \eqref{u:eq:torusbelow} the sum with $e_0N$ in place of $E_\sG$ is at least
+\[
+ -R^{-2}\Big[\epsilon_Rl^{d-1}+\frac Cl\sum_X\norm{f(X)}^2\,\sM(X)\Big],
+\]
+because $\sum_R\#R\,\norm{F_Rf}^2=\sum_X\norm{f(X)}^2\sM(X)$. The last term is absorbed by $\frac U2\sM(X)$. So the inequality holds with $R^{-2}\delta$ on the left side and with $\frac U4$ in place of $\frac U2$. We use it with $\sm=0$. Since the charge is zero, there are no marks, and $p_X=0$.
+
+\emph{Step b, long pairs.} For $r\ge1$ let $\sP(x,y)=\frac12\min\{1,(\frac{1+\abs{x-y}}{1+r})^{d+1}\}$, so $\bs=\frac12(1+r)^{-d-1}$. As in \cite[Section 8.1, Step 3]{N} the mean number $n_r$ of the pairs with $\abs{x-y}\ge r$ in a random matching is at most
+\[
+ n_r\le\frac CU\Big[R^{-2}\delta+\varepsilon J\,N\,r^{-d-1}\Big].
+\]
+
+\emph{Step c, the cut.} For every matching the charge in $A$ is the number of the pairs with only the hole in $A$ minus the number of those with only the doublon in $A$. For a pair with $y-x=v$ the fraction of the translations for which exactly one of its points lies in $B$ is at most $\frac CN\min\{\abs v\#\partial B,\#B\}$. Let $r_B=\max(1,\#B/\#\partial B)$. The sum over the dyadic numbers $r\le r_B$ gives for the mean number of the pairs that are cut at most
+\[
+ \frac CN\Big[\sum_{r\le r_B}r\,\#\partial B\,n_r+\#B\,n_{r_B}\Big]\le\frac CU\Big[\varepsilon J\,\#\partial B\sum_rr^{-d}+\frac{R^{-2}\delta}N\big(r_B\,\#\partial B+\#B\big)\Big].
+\]
+\emph{Step d, the removed defects.} Step a with $\sP=\frac12$ for all pairs shows that the mean number of all doublons in $\Psi_0$, which is also the one of all holes, is at most $\frac CU[R^{-2}\delta+\varepsilon JN]$. In the mean over the translations at most the part $C\frac{G_B}N$ of them is removed. This proves (a).
+
+\emph{Step e, boxes.} For (b) the Steps a and b are the same. The points of a pair with $y-x=v$ lie in different boxes for at most the fraction $C\min\{\frac{\abs v}{l'R},1\}$ of the translations. So the mean number of these pairs is at most
+\[
+ C\Big[\sum_{r\le l'R}\frac r{l'R}\,n_r+n_{l'R}\Big]\le\frac CU\Big[R^{-2}\delta+\varepsilon J\,\frac N{l'R}\Big],
+\]
+and at most the part $\frac C{l'}$ of all defects is removed.
+\end{proof}
+
+
+\section{The lower bound on a finite torus}\label{l:sec}\label{sec:lower}
+\subsection{Setting}\label{l:sec:setting}
+We use the notation of \cite[Sections 5 and 6]{N}, with the slope $m_0$ in place of $m$ and with $p=0$, which has been proved there. As before $l=L/R$ and $V=l^d$. \emph{In \cite{N} an error $o(1)V$ was allowed. Now all errors have to be small compared with $h^{1-1/d}$, on a torus that may be much larger than the region of the holes.} We go through the proof and say where the errors $o(1)V$ came from.
+
+\emph{The partitions of the torus.} In \cite{J,K,M,N} the side $L$ could be chosen as a multiple of other lengths. Now $L$ is a given power of two. We choose all numbers $\ell_jR$, and so $s_1R$, as powers of two, and also the side in the lattice of the cells $K$ of \cite[Section 7.3]{J}, which may be any number between $\frac18wR$ and $\frac14wR$. The dyadic grids of \cite[Section 9.1]{J} consist of cubes with sides of at most $R$ in the lattice. So all these cubes, blocks and cells divide $\Lambda$, if $\ell_k\le\frac18l$. The cells in which the spins are read, see \cite[Section 8.1]{J} and, for the two sizes with $d=2$, \cite[Section 7.2]{K}, \emph{need not divide $L$.} Their ends are the numbers $\lfloor jL/m\rfloor+u_j+t$, where $m$ is an integer with $L/m\in[\frac{11}8l',\frac32l']$, and $0\le u_j\le\frac14l'$ and $t$ are random. So their sides lie anywhere between $l'$ and $2l'$, there is no remainder, and the law is invariant under translations. Here $l'\le R$ for large $R$, and such an integer $m$ exists for every $L\ge20l'$. All other conditions on $L$ in these papers have the form $l\ge l_*$ with a number $l_*$ that does not depend on $R$. For \cite[(3.1)]{K} this follows from the choice of $s_0$ in \cite[Section 7.1]{K}.
+
+The number $s_1$ cannot be prescribed exactly, but it can be chosen in every interval $[s,2s]$, and all numbers below that depend on $s_1$ are bounded on such an interval.
+
+For $q\in\{-N,\dots,N\}$ let $\mathsf s(q)$ be the smallest value of $\cE_\Lambda$ on the states with the charge $q$. So $S_L(h)=\mathsf s(h)-\mathsf s(0)$, and $\mathsf s(0)=\cE_\Lambda(\Psi_0)$. By Lemma~\ref{u:lem:torus} there is a constant $C_1$, which depends only on $d$, with
+\begin{equation}\label{l:eq:torus}
+ \mathsf s(q)\ge-\epsilon_Rl^{d-1}-\frac{C_1}l\max(q,0),\qquad\abs{\mathsf s(0)}\le\epsilon_Rl^{d-1} .
+\end{equation}
+We call a number $\mathfrak e$ \emph{admissible}, if
+\begin{equation}\label{l:eq:adm}
+ \mathsf s(q)\ge\mathfrak e-\frac{2C_1}l\max(q,0)\qquad\text{for all }q .
+\end{equation}
+Then $\mathfrak e\le\mathsf s(0)$. We shall see that $\mathsf s(0)$ itself is admissible.
+
+\subsection{Dense states on the torus}
+\begin{lemma}\label{l:lem:dense}
+Let $0<\nu\le\frac1{16}$. There are numbers $C_\nu$, $\eta_\nu>0$, which depend only on $d$ and $\nu$, with the following property. Let $w$ and $\eta$ be as in \cite[Section 5]{J}, that is, $w$ is larger than a number that depends only on $d$, and $\eta$ is small depending on $w$ and $\nu$. For every $\omega>0$ there is $s_*$, and for all $s_1\ge s_*$ and $0<\eta'\le\eta_\nu$ there are $R_0$ and $l_0$, such that the following holds for $R\ge R_0$ and $l\ge l_0$, where the numbers $\nu_\emptyset$, $\nu_*$ belong to $w,\eta,s_1$. Let $m'=m_0+C_\nu/l$ or $m'=m_0+\eta'$. Let $\Phi$ be a state with a fixed charge $q_\Phi$ for which $\cE^{m'}_\Lambda$ has its smallest value $-p'V$ on the whole Fock space. Then $\abs{q_\Phi-\rho_*V}\le\nu\rho_*V$. In the first case
+\[
+ p'\le\frac{C_\nu'}l,\qquad\nu_\emptyset(\Phi^\circ)\le3\nu,\qquad\nu_*(\Phi^\circ)\le\omega,
+\]
+and in the second case $p'\le(1+\nu)\rho_*\eta'$.
+\end{lemma}
+\begin{proof}
+\emph{Trial states.} By \cite[Theorem 7.1]{N} there are states on very large tori with the charge density $\rho_0=(1-\frac\nu4)\rho_*+o(1)$ and the energy $\cE=o(1)$ per volume. We divide such a torus into boxes of the side $L$ and remove the defects near the planes between them, as in the proof of Lemma~\ref{u:lem:torus}. This costs at most $Cl^{d-1}$ for each box. So in the mean over the translations and the boxes we get a state on $\Lambda$ with
+\[
+ \cE_\Lambda\le Cl^{d-1},\qquad\langle q_\Lambda\rangle\ge\rho_0V-Cl^{d-1},\qquad\text{hence}\quad p'V\ge(m'-m_0)\big(\rho_0V-Cl^{d-1}\big)-Cl^{d-1} .
+\]
+\emph{Densities above $\rho_*$.} The proof of \eqref{u:eq:torusbelow}, with the Lipschitz function in \eqref{u:eq:steep} in place of zero, gives for $q\ge0$
+\begin{equation}\label{l:eq:steep}
+ \mathsf s(q)\ge c_\nu\big(q-(1+\tfrac\nu2)\rho_*V\big)_+-\epsilon_RV-\frac{C_\nu''}lq .
+\end{equation}
+Here $q$ may be large compared with $V$. So the bound \cite[(3.3)]{M} for the number of the defects, which is used there, is replaced by the following one. For every state $f$ with the charge $q\ge0$ we have $\cE_\Lambda(f)\ge\frac12R^2U\langle D_\Lambda\rangle_f-C(V+q)$. So either $\cE_\Lambda(f)\ge c_\nu q$, and \eqref{l:eq:steep} is clear, or $\langle D_\Lambda\rangle_f\le CR^{-2}U^{-1}(V+q)$, and the number of the holes is at most $q$ plus this number.
+
+\emph{First case.} Since $Cl^{d-1}=\frac ClV$, we have $p'V\ge\frac{C_\nu}l(1-\frac\nu2)\rho_*V>0$ for large $C_\nu$ and $l$. On the other hand $p'V=\frac{C_\nu}lq_\Phi-\mathsf s(q_\Phi)\le\epsilon_Rl^{d-1}+\frac{C_\nu+C_1}l\max(q_\Phi,0)$ by \eqref{l:eq:torus}. For $C_\nu\ge C/\nu$ this excludes $q_\Phi\le0$ and gives $q_\Phi\ge(1-\nu)\rho_*V$. Since $\mathsf s(q_\Phi)\le\frac{C_\nu}lq_\Phi$, \eqref{l:eq:steep} gives $q_\Phi\le(1+\nu)\rho_*V$ for large $R$ and $l$. Now the upper bound for $p'V$ gives $p'\le C_\nu'/l$. 
+\emph{The numbers $\nu_*$ and $\nu_\emptyset$.} The energy of $\Phi$ per volume, for the chemical potential $\kappa_d$, is at most $C\abs{m'-\kappa_d}\le\epsilon_R+C_\nu/l$. As in \cite[Section 8.2]{M} we use the proofs of \cite[Proposition 5.1]{J} and \cite[Proposition 7.3]{K} for $\Phi^\circ$. They compare this energy with the one-body form $\cT$ on the whole torus, up to an error of at most $C(\delta+s_1^{-2}+\epsilon_R)$ per volume, where $\delta$ is as small as we like if $R$ is large. On the torus the lower bound for $\cT$ by the bad cells has an error of at most $C/l$ per volume, see part (4) of the proof of Proposition~\ref{l:prop:leaf} below. So
+\[
+ \nu_*(\Phi^\circ)\le C_{\eta,w}\Big(\delta+\frac1{s_1^2}+\epsilon_R+\frac{C_\nu}l\Big).
+\]
+We take first $s_1$ large, then $\delta$ small, and then $R$ and $l$ large, and get $\nu_*(\Phi^\circ)\le\min(\omega,c\nu)$ with a small $c$ that depends only on $d$. The density of the holes of $\Phi^\circ$ is at least $(1-\nu)\rho_*$, and the part of it that is lost if the operator $\Gamma_\sigma$ is restricted to $\Omega_\sigma$ as in \cite[Section 4.3]{J} is at most $\epsilon_R$. On full cells the density is $\rho_*$ and on empty ones zero, up to $C\eta$. So the empty cells have at most the part $\nu+C\eta+C\nu_*(\Phi^\circ)+\epsilon_R\le3\nu$ of the volume.
+
+\emph{Second case.} For $\eta'\le\frac18\nu c_\nu$ and large $R$ and $l$, depending on $\eta'$, \eqref{l:eq:steep} gives
+\[
+ p'V=\eta'q_\Phi-\mathsf s(q_\Phi)\le\max_{q\ge0}\Big[\eta'q-\tfrac{c_\nu}2\big(q-(1+\tfrac\nu2)\rho_*V\big)_+\Big]+\tfrac\nu8\rho_*\eta'V\le(1+\nu)\rho_*\eta'V .
+\]
+(For $q_\Phi<0$ we have $p'V\le\epsilon_RV$.) If $q_\Phi>(1+\nu)\rho_*V$, the bracket for $q=q_\Phi$ is at most $(1+\nu)\rho_*\eta'V-\frac{c_\nu}4\nu\rho_*V$, so $p'V\le0$, and if $q_\Phi<(1-\nu)\rho_*V$, we get $p'V\le(1-\frac78\nu)\rho_*\eta'V$. Both contradict the trial states.
+\end{proof}
+
+\subsection{The energy of a leaf}
+\begin{proposition}\label{l:prop:leaf}
+Let $b\le b_*$, where $b_*\le\frac1{128}$, and let $M,c_4,c_5,s_1,R$ be as in \cite[Proposition 6.1]{N}, where $s_1$ is also large enough for Lemma~\ref{l:lem:dense} with $\nu=8b$ and $\omega=(wC_w)^{-1}$. There are $C_b$, which depends only on $d$ and $b$, and $l_*$, which does not depend on $h$, $k$ and $R$, such that for $l\ge l_*$, every admissible number $\mathfrak e$, every number $k$ of levels with $\ell_k\le\frac18l$, every leaf $\lambda$ and every normalized state $f$ of a charge $h\ge0$ on the support of the leaf
+\begin{equation}\label{l:eq:leaf}
+ \cE_\Lambda(f)\ge\mathfrak e+c_*b^{(d-1)/d}s_1^{d-1}\langle\Pay\rangle_f+c_6R^2U\,\langle\sJ_{s_\lambda}\rangle_f-C_b\frac hl-Ca_kh .
+\end{equation}
+\end{proposition}
+\begin{proof}
+This is the proof of \cite[Proposition 6.1]{N}. We name all places where the size of the torus is used. We write $\Pay$ for $\langle\Pay\rangle_f$, $\nu=8b$, and $\mathfrak X$ is the number defined before \cite[(6.2)]{N}. $\sfF$ is the set of the full cubes of the leaf. The real holes in $\sfF$ are at least $(1-2b)\rho_*v(\sfF)$, so always
+\begin{equation}\label{l:eq:volF}
+ v(\sfF)\le\frac h{(1-2b)\rho_*}\le\frac{2h}{\rho_*} .
+\end{equation}
+
+\emph{(1) The operator inequality.} In the proof of \cite[Proposition 4.1]{N} the only property of $E_\sG$ is that the sum over $\mathsf R$ of $\ip{F_{\mathsf R}f}{(\sG-E_\sG)F_{\mathsf R}f}$ is not negative. The state $F_{\mathsf R}f$ has the charge $h+\#\mathsf R$, and $\sum_{\mathsf R}\#\mathsf R\,\norm{F_{\mathsf R}f}^2=\sum_X\norm{f(X)}^2\sM(X)$. So by \eqref{l:eq:adm}
+\[
+ R^2\sum_{\mathsf R}\ip{F_{\mathsf R}f}{(\sG-e_0N)F_{\mathsf R}f}\ge\mathfrak e-\frac{2C_1}l\Big(h+\sum_X\norm{f(X)}^2\sM(X)\Big),
+\]
+and the last term is absorbed by $\frac U2\sum\norm{f(X)}^2\sM(X)$. So \cite[(6.2)]{N} becomes
+\begin{equation}\label{l:eq:bound1}
+ \cE_\Lambda(f)\ge\mathfrak e+cR^2U\langle\sJ_{s_\lambda}\rangle_f+c_{s_1}\mathfrak X-Cc_4s_1^{d-1}\Pay-Ca_kh-\frac{2C_1}lh .
+\end{equation}
+
+\emph{(2) The void region.} In the proof of \cite[Proposition 6.1]{M} the state $f$ in $A$ is joined to a state $\Phi$ in $A^c=\Lambda\setminus A$. We take $\Phi=\Psi_0$, the ground state with the charge zero on the same torus, and the mean over its translations by $4\Z^d$. The new state $\Xi$ is a mixture of states with fixed charges $q$. In place of the lowest energy per volume we use \eqref{l:eq:adm}, so \cite[(6.4)]{M} becomes
+\[
+ \cE_A(f)\ge\mathfrak e-\frac{2C_1}l\langle\max(q,0)\rangle_\Xi-\cE_{A^c}(\Psi_0)-C\langle h+D\rangle_{f,\{v\le3\}}-C\langle h+D\rangle_{\Psi_0,\{v\le3\}}-\epsilon_Rs_1^{d-1}\#\partial\mathcal O^v .
+\]
+The mean of $\cE_{A^c}(\Psi_0)$ is at most $\frac{\abs{A^c}}V\mathsf s(0)+\epsilon_Rs_1^{d-1}\#\partial\mathcal O^v$. The set $A^c$ consists of $I$ and of $Y\subset\cN$, so $\abs{A^c}\le\frac{2h}{\rho_*}+C_{s_1,M}\Pay$, and by \eqref{l:eq:torus}
+\[
+ \frac{\abs{A^c}}V\abs{\mathsf s(0)}\le\frac{\epsilon_R}l\big(h+C_{s_1,M}\Pay\big) .
+\]
+\emph{So the energy of the undoped surroundings counts only with the part of the volume that the holes fill.} Now the charge. In $A$ there are at most $h$ marks of a matching of the configuration $X$ of $f$. The other holes in $A$ are compensated by their partners, except for the pairs that cross the boundary of $A$ and for the doublons that have been removed at the boundary. Both belong to long pairs. By Lemma~\ref{u:lem:cut} with $B=A^c$ the mean over the translations of $\abs{q_{A^c}}$ in $\Psi_0$ after the removal is at most $\epsilon_R(\Pay+h)$. So
+\[
+ \langle\max(q,0)\rangle_\Xi\le(1+\epsilon_R)h+CR^{-2}U^{-1}\mathfrak X+\epsilon_R\Pay .
+\]
+Together, with the bounds for the defects at the boundary as in \cite[Section 6.2]{N},
+\begin{equation}\label{l:eq:void}
+ \E\,\cE_A(f)\ge\mathfrak e-\frac Clh-\epsilon_R\mathfrak X-\epsilon_R\Pay .
+\end{equation}
+
+\emph{(3) The full region.} We use \cite[Proposition 7.1]{M} with $\vk=0$, with the chemical potential $m'=m_0+C_\nu/l$ and with the state $\Phi$ of Lemma~\ref{l:lem:dense}, first case, where $C_w\,\omega\le\frac1w$. Since $\Phi$ is a minimizer, the number $\eta_\Phi$ there is zero. The chemical potential $m'$ differs from $\kappa_d$ by at most $\epsilon_R+C_\nu/l$. This adds at most $C_w\big(\epsilon_R+\frac{C_\nu}l\big)s_1^{d-1}\#\partial\mathcal O_r$ to the price, and the layer between the two states, whose volume is at most $Cws_1^{d-1}\#\partial\mathcal O_r$, adds at most $p'$ times this volume. Both are contained in the first term of the price below, if $l\ge l_*$ and $R$ is large. \emph{In this proposition $L\ge L_0$ was assumed, with a number $L_0$ that may depend on $R$. We need only $l\ge l_*$ with a number $l_*$ that does not depend on $R$.} In the proofs in \cite{J,K} a large $L$ was used at three places. The number $p_L$ had to be small, see the end of \cite[Section 14]{J}, and here $p'\le C_\nu'/l$. The energy of the sea on the torus was compared with the one on the infinite lattice, and this difference is at most $C/l$ for all $R$, see part (4). Finally the cells and the grids had to fit into $\Lambda$, see Section~\ref{l:sec:setting}. So
+\[
+ \E\,\cE^{m'}_I(f)\ge-p'\,\E\abs I-C\Big(\frac1w+b\Big)s_1^{d-1}\#\partial\mathcal O_r-\frac{C_w}{s_1}\sum_{Q\in\partial\mathcal O_r}\min\big(\gamma(Q),s_1^d\big)-\epsilon_R\mathfrak X .
+\]
+Here $p'\abs I\le\frac{C_\nu'}l\cdot\frac{2h}{\rho_*}$ by \eqref{l:eq:volF}. The charge of $I$ is at least the number of the marks in $I$ minus the number of the pairs that cross the boundary of $I$. So $\cE_I(f)=\cE_I^{m'}(f)+\frac{C_\nu}l\langle q_I\rangle_f\ge\cE_I^{m'}(f)-\epsilon_R\mathfrak X$.
+
+\emph{(4) The region near the contour.} In \cite[(8.9), (8.10)]{M} there is no error that is proportional to $V$. In the other places it comes from two facts on the one-body form $\cT$.
+
+\emph{The sea on the torus.} The energy density $e_{R,L}$ of the lattice sea on $\Lambda$, minus the one on the infinite lattice, is the error of a Riemann sum for the integral of the function $(\mathsf h(q)-\kappa_R)_-$, see \cite[(4.1)]{J}. This function is supported in a ball of radius $C$ and has a Lipschitz constant of at most $C$. So $\abs{e_{R,L}}\le C/l$. In the proof of \cite[Proposition 15.1]{J} it is multiplied with the volume of the sea, which is at most $\abs I$. So the error in \cite[(8.11)]{M} is at most $\frac Cl\abs I\le\frac Clh$.
+
+\emph{The cut of the torus.} In \cite[(4.2)]{J} we take $\varrho=2$ in place of $\varrho=l^{1/2}$. The gradient of $\xi_t$ is at most $C$, and it is different from zero only for $C/l$ of the translations $t$ at a given point. So for every pair $(\Gamma,P)$ on $\Lambda$
+\begin{equation}\label{l:eq:cut}
+ \cT(\Gamma,P)\ge\text{the mean over $t$ of }\cT(\Gamma_t,P_t)-\frac Cl\Tr\Gamma,\qquad\Gamma_t=\xi_t\Gamma\xi_t,\quad P_t=\one_{\{\xi_t>0\}}P .
+\end{equation}
+The pairs $(\Gamma_t,P_t)$ are pairs on the infinite lattice. So $\cT(\Gamma,P)\ge c\sum_Q\cT_Q-\frac Cl\Tr\Gamma$, where $\cT_Q$ is defined with the events $\mathsf E_Q$ as in \cite[Section 4.2]{J}, whose probability is at least $1-C(s_1+w)/l\ge\frac12$. The trace of $\Gamma_r$ in \cite[(8.11)]{M} is at most $C\abs I$ plus the number of the holes in $\cN$, so in the mean at most $Ch+C_{s_1,M}\Pay+\epsilon_R\mathfrak X$.
+
+With these changes the proof of \cite[(6.6)]{N} gives
+\begin{equation}\label{l:eq:bound2}
+ \cE_\Lambda(f)\ge\mathfrak e+3c_*b^{(d-1)/d}s_1^{d-1}\Pay-\epsilon_R\mathfrak X-C_b\frac hl-\frac{C_{s_1,M}}l\Pay .
+\end{equation}
+For $l\ge l_*$ the last term is small compared with the second one, and the mean of \eqref{l:eq:bound1} and \eqref{l:eq:bound2} is the claim.
+\end{proof}
+
+\subsection{The undoped ground state is the lowest state}
+\begin{proposition}\label{l:prop:zero}
+There are $\theta_0,c_0>0$, $U_0$ and $l_0$, which depend only on $d$, such that for $U\ge U_0$ and $L\ge l_0R$
+\[
+ S_L(h)\ge c_0\,h^{1-1/d}\qquad\text{for all integers }1\le h\le\theta_0(L/R)^d,
+\]
+and $\mathsf s(0)$ is admissible.
+\end{proposition}
+\begin{proof}
+\emph{Step 1, the surface.} We fix all numbers $b,w,\eta,M,c_4,c_5,s_1$ in Proposition~\ref{l:prop:leaf} and \cite[Proposition 5.3]{N} as numbers that depend only on $d$. We claim that for $h\le\theta_0V$ and for every configuration $X$ in the support of a leaf
+\begin{equation}\label{l:eq:iso}
+ \Pay(\lambda,X)+\sJ_{s_\lambda}(X)\ge c\,h^{1-1/d} .
+\end{equation}
+By the count of the real holes in the proof of \cite[Theorem 7.1]{N}, $h\le3\rho_*v(\sfF)+C(\Pay+\sJ_{s_\lambda})$. If $v(\sfF)\le\frac h{6\rho_*}$, the left side of \eqref{l:eq:iso} is at least $ch\ge ch^{1-1/d}$. Otherwise $\frac h{6\rho_*}\le v(\sfF)\le\frac{2\theta_0}{\rho_*}V\le\frac12V$, and by the isoperimetric inequality on the torus there are at least $c(h/s_1^d)^{1-1/d}$ pairs of neighbors $Q\in\sfF$, $Q'\notin\sfF$. If $Q'\in\sfO\cup\sfV$, the pair is counted in $\Pay$. If $Q'\in\sfM$, then $Q'$ is counted, and it belongs to at most $3^d$ pairs.
+
+\emph{Step 2, the number of the levels.} Let $c_2$ be a small number that depends only on $d$. We take the smallest $k$ with $a_kh\le c_2h^{1-1/d}$. For $j\ge2$ we have $K_j\gamma_j\ge\ell_j$, so $a_j\le Ce^{-\ell_j/7}$. The sequence $\ell_j$ is fixed. It can be any sequence with $\ell_j^{10}\le\ell_{j+1}\le\ell_j^{100}$ and with the right divisibility, see \cite[(5.1)]{M} and \cite[Section 5.2]{N}, so the $\ell_jR$ can be powers of two. Only the number $k$ depends on $h$. If $k\ge3$, then $\ell_{k-1}\le C(1+\log h)$ and $\ell_k\le\ell_{k-1}^{100}$. In all cases $\ell_k\le C(1+\log h)^{100}\le C(1+d\log l)^{100}\le\frac18l$ for $l\ge l_0$, since $h\le l^d$.
+
+\emph{Step 3.} Let $\mathfrak e$ be admissible and $f$ a normalized state with the charge $h$, $1\le h\le\theta_0V$. We use \cite[Proposition 5.3]{N} and Proposition~\ref{l:prop:leaf} for every leaf, with $c_4\le\frac12\min(c_*b^{(d-1)/d},c_6)$. The sum over the leaves and \eqref{l:eq:iso} give
+\begin{equation}\label{l:eq:gainh}
+ \cE_\Lambda(f)\ge\mathfrak e+3c_0h^{1-1/d}-C\frac hl-Ca_kh\ge\mathfrak e+c_0h^{1-1/d},
+\end{equation}
+because $\frac hl\le\theta_0^{1/d}h^{1-1/d}$. Here the numbers are chosen in this order: $b,\dots,s_1$ in Step 1, then $c_0$ by \eqref{l:eq:iso}, then $c_2$ with $Cc_2\le c_0$, then $\theta_0$, which is so small that $\frac{2\theta_0}{\rho_*}\le\frac12$ and $C\theta_0^{1/d}\le c_0$, and at last $U_0$ and $l_0$. (The number $c_0$ does not depend on $\theta_0$.)
+
+\emph{Step 4, an admissible number.} Let $\mathfrak e=\min\{\mathsf s(q):0\le q\le\theta_0V\}$. This number is admissible for large $U$. For $0\le q\le\theta_0V$ this is clear. For $q>\theta_0V$ we have $\mathfrak e\le\mathsf s(0)\le\epsilon_Rl^{d-1}$ and $\frac{C_1}lq\ge C_1\theta_0l^{d-1}\ge2\epsilon_Rl^{d-1}$, so \eqref{l:eq:adm} follows from \eqref{l:eq:torus}. For $q=-n<0$ we have $\mathsf s(-n)=\mathsf s(n)+2m_0n+R^2(U-4d)n$, as in the proof of Lemma~\ref{u:lem:torus}. This is at least $\mathfrak e$ for $n\le\theta_0V$, and for larger $n$ by \eqref{l:eq:torus}.
+
+\emph{Step 5.} Let the minimum be attained at $h_1$. If $h_1\ge1$, then \eqref{l:eq:gainh} for the ground state with the charge $h_1$ gives $\mathfrak e=\mathsf s(h_1)\ge\mathfrak e+c_0h_1^{1-1/d}$, a contradiction. So $h_1=0$ and $\mathfrak e=\mathsf s(0)$. Now \eqref{l:eq:gainh} with this $\mathfrak e$ is the claim.
+\end{proof}
+\emph{The proof uses the leaf estimate for the state that would violate the claim, relative to its own energy.} From now on $\mathfrak e=\mathsf s(0)$.
+
+\subsection{One-body pairs}\label{l:sec:pairs}
+\emph{The coefficient $\alpha$.} The form $\cT$ of \cite{J,K} contains a number $\alpha$ with $\alpha^-_d<\alpha<\alpha_d$, where $\alpha_3^-=0.653$ and $\alpha_2^-=0.466$. In \cite{J,K,M,N}, and so in Proposition~\ref{l:prop:leaf}, it is fixed, and we take there
+\begin{equation}\label{l:eq:alpha0}
+ \alpha_0=\tfrac12\big(\alpha_d^-+\alpha_d\big) .
+\end{equation}
+Now we need the form $\cT^\alpha$ also for $\alpha=\alpha'$ close to $\alpha_d$. In $\cT^\alpha(\Gamma,P)$ the number $\alpha$ is the coefficient of a nonnegative part of the kinetic energy. So $\cT^{\alpha'}\ge\cT^{\alpha_0}$ for $\alpha'\ge\alpha_0$, and this is not negative on the infinite lattice by \cite[Lemma 4.1]{J} and \cite[Lemma 7.1]{K}. The numbers $\kappa_R$ do not depend on $\alpha$.
+
+For a state $f$ of the charge $h$ we call $X_f=\cE_\Lambda(f)-\mathsf s(0)$ its excess. Now we keep the one-body energy near the contour, which was estimated by $\Pay$ in \eqref{l:eq:bound2}, and we show that it is nearly the whole excess. For a leaf and a state on it let $\omega$ stand for the number $r$, the random surfaces of $I$ and $A$, the partition of the cells and the labels $\sigma$ of the spins, and let $\E_\omega$ be the mean over all of them. Let $(\Gamma_\omega,P_\omega)$ with the set $\Omega_\omega$ be the pair $(\Gamma_r,P_r)$ of \cite[(8.11)]{M}, and $I_\omega$ the set $I$.
+\begin{proposition}\label{l:prop:pairs}
+Let $C_3\ge1$ be fixed. For every $0<\zeta_1\le1$ there are $b,w,\eta,M,c_4,c_5$ and $s_*$, where $b$ can be chosen as small as we like, and the leaves are those that belong to these numbers. For every $s_1\ge s_*$ there is a number $C_*$, which does not depend on $\alpha'$. For every $\alpha'$ with $\alpha_0\le\alpha'<\alpha_d$, where $\alpha_0$ is the number in \eqref{l:eq:alpha0}, there are $R_*$, $h_*$ and $C_{**}$ with the following property. Let $R\ge R_*$, $h\ge h_*$, $l\ge C_{**}h^{1/d}$, and let $f$ be a normalized state with the charge $h$ and with $X_f\le C_3h^{1-1/d}$. Let $\E$ be the mean over the leaves with the weights $\norm{\theta_\lambda f}^2$ and over $\omega$. There is a random number $Z\ge0$, which depends only on the leaf, with $\E Z\le C_*h^{1-1/d}$, such that:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\E\,\cT^{\alpha'}(\Gamma_\omega,P_\omega)\le X_f+\zeta_1h^{1-1/d}$.
+\item $I_\omega$ is a union of boxes in $\sfF$ with $v(\sfF\setminus I_\omega)\le Z$. The area of its boundary is at most $Z$, and its mean over $\omega$ is at most $Cs_1^{d-1}\langle\Pay\rangle$, where
+\begin{equation}\label{l:eq:meanpay}
+ s_1^{d-1}\,\E\langle\Pay\rangle\le C\,b^{-(d-1)/d}h^{1-1/d}\qquad\text{with $C$ depending on $d$ and $C_3$}.
+\end{equation}
+\item Let $\cS_\omega$ be the set of the points of $I_\omega$ with a distance of at least $5w$ from the complement. There is a unit vector $\pp_\omega$ such that $P_\omega=P_{\pp_\omega}$ on $\cS_\omega$, and $\Gamma_\omega$ has the kernel $\Gamma_{R,\Lambda}(x,y)P_{\pp_\omega}$ there, where $\Gamma_{R,\Lambda}$ is the lattice sea on the torus $\Lambda$.
+\item $\abs{\Omega_\omega\setminus I_\omega}\le Z$, and $\E_\omega\Tr\one_{\Lambda\setminus\cS_\omega}\Gamma_\omega\le Z$.
+\item With a probability of at least $1-\zeta_1$ we have $\abs{\rho_*v(\sfF)-h}\le\zeta_1h$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{The numbers.} We choose them in the order $\zeta_1$, $b$, $\zeta'$, $w\ge\frac1b$, $\eta$, $M$, $c_4\le\min(b\,\zeta_1,c\,\zeta')$, $c_5$, $s_1$, $\alpha'$, $\delta$, $n_0$, $\tau_0$, $R$, and $C_{**}$, $h_*$ after $s_1$. Here $\zeta'$ is a small number that depends on $\zeta_1$, $b$ and $C_3$. Every smaller $b$ is also allowed. \emph{The numbers before $\alpha'$ are those that belong to the fixed coefficient $\alpha_0$. They do not depend on $\alpha'$.}
+
+The number $k$ of the levels is the smallest one with $Ca_kh\le\zeta'h^{1-1/d}$. As in Step 2 of the last proof $\ell_k\le C(1+\log h)^{100}\le\frac18l$. Moreover $\frac hl\le C_{**}^{-1}h^{1-1/d}$. So the last two terms in \eqref{l:eq:leaf} are at most $2\zeta'h^{1-1/d}$.
+
+\emph{Proof of} \eqref{l:eq:meanpay}. The sum of \eqref{l:eq:leaf} over the leaves and \cite[Proposition 5.3]{N} give as in \eqref{l:eq:gainh}
+\begin{equation}\label{l:eq:meanboth}
+ \tfrac12c_*b^{(d-1)/d}s_1^{d-1}\,\E\langle\Pay\rangle+\tfrac12c_6R^2U\,\E\langle\sJ_{s_\lambda}\rangle\le X_f+2\zeta'h^{1-1/d}\le2C_3h^{1-1/d} .
+\end{equation}
+
+\emph{Proof of (a).} Let $f$ first be a normalized state on the support of one leaf. We go back to the sum \cite[(8.12)]{M} in the form that was used for \eqref{l:eq:bound2}.
+
+\emph{Where $\alpha$ occurs.} The one-body form comes in only by the reduction to one hole for the energy near the contour, \cite[Proposition 4.6]{J} and \cite[Proposition 7.2]{K}, in the form of \cite[(8.10)]{M}. It holds for every $\alpha$ with $\alpha_0\le\alpha<\alpha_d$, if $n_0$ is large depending on $\alpha_d-\alpha$ and $\delta$, because it uses only $\alpha<\alpha_d$, see \cite[Proof of Proposition 4.6, Step 3]{J} and \cite[Theorem 3.1]{K}. We choose common numbers $n_0$, $s_0$ and $\tau_0$ that are suitable for both coefficients $\alpha_0$ and $\alpha'$. Then the two estimates use the same state $f^1$, the same labels, the same pairs $(\Gamma,P)$ and $(\Gamma_\omega,P_\omega)$ and the same number $\kappa_R$. None of these constructions changes, if only the coefficient in the form is changed. The estimate \cite[(8.11)]{M} for the one-body collar holds for both coefficients with the same price, since its proof uses only that the matrix in the form lies between $\alpha_0$ and $1$. \emph{For $d=2$ there is one more place.} The price of joining two states contains the numbers $(\cD_Q)_+$ of \cite[(5.5)]{K}, and $\cD_Q$ is the difference of the kinetic energy and the form with the coefficient $\alpha$. By \cite[(5.6)]{K}, which follows from \cite[Theorem 3.1]{K}, the bound for the constant $C_w$ that is obtained in this way contains a factor $(\alpha_d-\alpha)^{-1}$, so it is not uniform as $\alpha$ goes to $\alpha_d$. \emph{So in the price we take $\cD_Q$ with the fixed number $\alpha_0$.} Then $C_w$ depends only on $w$ and $\eta$.
+
+\emph{The same energy is estimated twice.} We use the reduction for $\alpha'$, where we drop the terms $c\,(\cD_Q)_+\ge0$, with the weight $1-\zeta'$, and for $\alpha_0$, with these terms, with the weight $\zeta'$. With \eqref{l:eq:void} and part (3) of the last proof the sum of all parts is
+\begin{multline}\label{l:eq:sum}
+ \cE_\Lambda(f)\ge\mathsf s(0)+\E_\omega\Big[(1-\zeta')(1-\delta)\,\cT^{\alpha'}(\Gamma_\omega,P_\omega)+\zeta'\big((1-\delta)\,\cT^{\alpha_0}(\Gamma_\omega,P_\omega)+\mathsf K_r\big)-{\rm Pr}_r\Big]\\
+ -\delta\,C_{s_1,M}\Pay-\epsilon_R\mathfrak X-C_b\frac hl .
+\end{multline}
+Here $\mathsf K_r$ is the number in \cite[(8.12)]{M}, for $d=2$ with the terms $c\,(\cD_Q)_+$ for $\alpha_0$. The part of it without these terms is at least $-\epsilon_R\mathfrak X$ by \cite[(8.13)]{M}, and this has been used for the weight $1-\zeta'$. The price is, for the mean over $r$,
+\[
+ \E_r{\rm Pr}_r\le C\Big(\frac1w+b+\frac1{s_1}\Big)s_1^{d-1}\Pay+\frac{C_w}{s_1}\sum_{Q}2^{-\dist(Q)}g(Q)\ \big(+CM^2\Pay\text{ for }d=2\big) .
+\]
+(The term with $\#\partial\mathcal O^v$ has the factor $\epsilon_R$, see \eqref{l:eq:void}.) By \cite[(8.14)]{M}, in the form of \cite[Section 6]{N}, the number $(1-\delta)\cT^{\alpha_0}+\mathsf K_r$ is in the mean over the other variables at least
+\[
+ 4c_*b^{(d-1)/d}s_1^{d-1}\Pay+c_w\sum_{Q\in\sfF,\,6\le\dist(Q)\le r-9}g(Q)-\delta\,C_{s_1,M}\Pay-\epsilon_R\mathfrak X-\frac{C_b}l\big(h+C_{s_1,M}\Pay\big) .
+\]
+\emph{This is the old estimate for the fixed coefficient $\alpha_0$.} As at the end of \cite[Section 8.4]{M} the part with the weight $\zeta'$ pays the second term of the price, if $M$ is large depending on $b,w,\eta,\zeta'$ and then $s_1$ is large. (The cubes with $\dist(Q)>M-19$ cost at most $C2^{-M}M^dC_ws_1^{d-1}\Pay$.) The term $\frac1lC_bC_{s_1,M}\Pay$ is at most $b\,s_1^{d-1}\Pay$ for large $C_{**}$, because $l\ge C_{**}$. So
+\[
+ \cE_\Lambda(f)\ge\mathsf s(0)+(1-\zeta')(1-\delta)\,\E_\omega\cT^{\alpha'}(\Gamma_\omega,P_\omega)-Cb\,s_1^{d-1}\Pay-\epsilon_R\mathfrak X-C_b\frac hl
+\]
+with a constant $C$ that depends only on $d$, since $\frac1w\le b$ and $\frac1{s_1},\frac{M^2}{s_1}\le b$. We take the mean of this estimate with the weight $1-\zeta'$ and of \eqref{l:eq:bound1} with the weight $\zeta'$. Then $\epsilon_R\mathfrak X$ is absorbed, and there is a gain $\zeta'cR^2U\sJ_{s_\lambda}$. Now let $f$ be the state in the proposition. The sum over the leaves costs $c_4s_1^{d-1}\Pay+c_4R^2U\sJ_{s_\lambda}$ in \cite[Proposition 5.3]{N}, and the second part is absorbed by this gain, because $c_4\le c\,\zeta'$. So
+\[
+ X_f\ge(1-\zeta')^2(1-\delta)\,\E\,\cT^{\alpha'}(\Gamma_\omega,P_\omega)-Cb\,s_1^{d-1}\,\E\langle\Pay\rangle-C\zeta'h^{1-1/d} .
+\]
+By \eqref{l:eq:meanpay} the second term is at most $Cb^{1/d}h^{1-1/d}$. \emph{This is small, because the surface of a small part of the volume is large.} We choose $b$, then $\zeta'$ and $\delta$ small depending on $\zeta_1$ and $C_3$. This is (a), because $X_f\le C_3h^{1-1/d}$, so the factor in front of $\E\cT^{\alpha'}$ can be moved to the other side.
+
+\emph{Proof of (b), (c), (d).} $I_\omega$ is near $\mathcal O_r$ and consists of boxes in cubes of $\sfF$. The cubes of $\sfF$ that do not lie in $I_\omega$ have a distance of at most $M$ from $\sfN$. So all sets in the claim lie in $\cN$ or near the boundary of $I_\omega$, and we can take $Z=C_{s_1,M}\big(\langle\Pay\rangle+\langle\sJ_{s_\lambda}\rangle\big)+Z'$, where $Z'=\epsilon_R\mathfrak X$ estimates the holes in $\cN$ that are not real, see \cite[(6.3)]{N}. (In the layer between the boundary of $I_\omega$ and $\cS_\omega$ the operator $\Gamma_\omega$ consists of a part of the sea and of averages of the old function over cubes in $\cN$, see \cite[Section 15.3]{J}.) The mean of $\mathfrak X$ over the leaves is at most $C_{s_1}h^{1-1/d}$, by \eqref{l:eq:bound1} for the normalized states $\theta_\lambda f$, \cite[Proposition 5.3]{N} and \eqref{l:eq:meanboth}. By \cite[(6.4)]{N} the area of the boundary is at most $Cs_1^{d-1}r^d\Pay$, and $\E_rr^d\le C$. (c) is \cite[Proposition 15.1(b)]{J}, whose set $I$ is the complement of our $I_\omega$, and \cite[Proposition 7.4]{K}.
+
+\emph{Proof of (e).} $\rho_*v(\sfF)\le(1-2b)^{-1}h$ holds always, see \eqref{l:eq:volF}. For the other direction we have to exclude that the full cubes contain many more holes than a Fermi sea. (The labels allow $u_Q$ up to $2+b$.) Let $\nu=\min(\frac{\zeta_1}8,\frac1{16})$, $\eta'=\eta_\nu$ and $m'=m_0+\eta'$ in Lemma~\ref{l:lem:dense}, second case. We use \cite[Proposition 7.1]{M} as in part (3) of the last proof, but with this $m'$ and the minimizer that belongs to it. \emph{This minimizer may have many bad and empty cells, because $m'$ does not go to $\kappa_d$. But now a rough estimate of the price is enough.} From the proof of \cite[Proposition 7.1]{M} we use only that all parts of the price are at most $C_{w,\eta}\,s_1^{d-1}\#\partial\mathcal O_r$. In fact, $\nu_\emptyset$ and $\nu_*$ are bounded, because the number of the holes and the kinetic energy of $\Phi$ are at most $C$ per volume. The layer $\cL$ between the two states has at most the volume $Cws_1^{d-1}\#\partial\mathcal O_r$, so $p'\abs\cL$ and the change of the chemical potential in this layer, which costs at most $C_w\abs{m'-\kappa_d}s_1^{d-1}\#\partial\mathcal O_r$, are bounded in the same way. So the price is at most $C_{s_1,M}\Pay$. For a normalized state $f$ on the support of a leaf we get
+\[
+ \E\,\cE_I(f)\ge\eta'\,\E\big[\langle q_I\rangle_f-(1+\nu)\rho_*\abs I\big]-C_{s_1,M}\Pay-\epsilon_R\mathfrak X .
+\]
+The holes in $\cN$ are at most $C_{s_1,M}\Pay+\epsilon_R\mathfrak X$, so $\cE_Y'(f)\ge-C_{s_1,M}\Pay-\epsilon_R\mathfrak X$ by \cite[(8.9)]{M}. The marks outside of $I$ lie in $\sfM$, $\sfO$, $\sfV$, or in cubes of $\sfF$ with a distance of at most $M$ from $\sfN$. By the count of the real holes in \cite[Section 7]{N} their mean number is at most $C_{s_1,M}(\Pay+\sJ_{s_\lambda})$. So $\langle q_I\rangle_f\ge h-C_{s_1,M}\langle\Pay+\sJ_{s_\lambda}\rangle_f-\epsilon_R\mathfrak X$, where the last term estimates the pairs that cross the boundary of $I$. With \eqref{l:eq:void} and with the mean of this estimate and \eqref{l:eq:bound1}
+\[
+ \cE_\Lambda(f)-\mathsf s(0)\ge\tfrac12\eta'\big(h-(1+\nu)\rho_*v(\sfF)\big)-C_{s_1,M}\langle\Pay+\sJ_{s_\lambda}\rangle_f-C_b\frac hl-Ca_kh .
+\]
+We apply this to the normalized states $\theta_\lambda f$. Let $\Delta_\lambda=h-(1+\nu)\rho_*v(\sfF)$. This number can be negative. So we use the estimate only for the leaves with $\Delta_\lambda\ge\frac{\zeta_1}4h$, and \eqref{l:eq:leaf} for the others. The sum over the leaves gives with \cite[Proposition 5.3]{N} and \eqref{l:eq:meanboth}, which also bounds the term $c_4R^2U\,\E\langle\sJ_{s_\lambda}\rangle$ of the localization,
+\[
+ \tfrac12\eta'\cdot\tfrac{\zeta_1}4h\cdot\Prob\big(\Delta_\lambda\ge\tfrac{\zeta_1}4h\big)\le X_f+C_{s_1,M}\,\E\langle\Pay+\sJ_{s_\lambda}\rangle+C\zeta'h^{1-1/d}\le C_*h^{1-1/d} .
+\]
+So this probability is at most $C_*'h^{-1/d}\le\zeta_1$ for $h\ge h_*$. In the other case $\rho_*v(\sfF)\ge(1+\nu)^{-1}(1-\frac{\zeta_1}4)h\ge(1-\zeta_1)h$.
+\end{proof}
+\emph{Other sizes of the excess.} The proof uses $h^{1-1/d}$ only as the size of the excess, and this number is $h/\varrho$ for $\varrho=h^{1/d}$. So the following is also true. Let $\varrho\ge\varrho_*$, $l\ge C_{**}\varrho$, and let $f$ be a normalized state with a charge $h\ge1$ and with $X_f\le C_3h/\varrho$. Then the proposition holds with $h/\varrho$ in place of $h^{1-1/d}$. The number of the levels is chosen with $Ca_k\le\zeta'/\varrho$, so $\ell_k\le C(1+\log\varrho)^{100}$, and the probability in (e) is at most $C_*'/\varrho$. We do not use this here.
+
+\section{From the lattice to the continuum}\label{sec:transfer}
+\subsection{Setting and statement}
+Lengths are measured in units of $R$. Let $\LL=R^{-1}\Z^d$. A \emph{pair} on $\LL$ consists of a finite set $\Omega\subset\LL$, projections $P(x)$ of rank one in $\C^2$ for $x\in\Omega$, $P(x)=0$ for $x\notin\Omega$, and an operator $0\le\Gamma\le P$ on $\ell^2(\LL;\C^2)$. Let $F(x)\in\C^2\otimes\cR$, with a Hilbert space $\cR$, be vectors with $F(x)F(y)^*=R^d\,\Gamma(x,y)$, for example the rows of $R^{d/2}\Gamma^{1/2}$. (We regard an element of $\C^2\otimes\cR$ as a Hilbert--Schmidt operator from $\cR$ to $\C^2$, and $\abs\cdot$ is its norm.) We extend $F$, $P$ and $\Omega$ to $\R^d$ such that they are constant on the cubes $x+[0,R^{-1})^d$, $x\in\LL$. Then
+\begin{equation}\label{eq:FP}
+ PF=F,\qquad\int\abs F^2\dd x=\Tr\Gamma,\qquad0\le FF^*\le\one_\Omega ,
+\end{equation}
+where $FF^*$ is the operator on $L^2(\R^d;\C^2)$ with the kernel $F(x)F(y)^*$. Let $\nu$ be the probability measure of \cite[Section 15]{J} on the multiples $\sigma$ of $R^{-1}$. We have $\sigma\le\varepsilon$ on its support, and $\varepsilon\to0$ as $R\to\infty$. For a function $f$ on $\R^d$ let $\Dq^\pm_{\sigma,a}f(x)=\sigma^{-1}(f(x\pm\sigma\boldsymbol e_a)-f(x))$. Let $0<\alpha'<\alpha_d$, and
+\[
+ A_x=1-(1-\alpha')(1-P(x)),\qquad\alpha'\le A_x\le1 .
+\]
+The one-body energy of \cite{J,K} is at least
+\begin{equation}\label{eq:T}
+ \cT_R(\Gamma,P)=\frac12\sum_{a,\pm}\int\!\!\int\ip{\Dq^\pm_{\sigma,a}F(x)}{A_x\Dq^\pm_{\sigma,a}F(x)}\dd x\dd\nu(\sigma)-\kappa_R\int\abs F^2\dd x+a\,\abs\Omega .
+\end{equation}
+In fact, for $d=3$ this is the form there, with the two halves of the matrix $A(x,y)$ written at the two ends of the pair. For $d=2$ the matrix in \cite{K} contains the projections onto the directions at both ends also for points outside of $\Omega$, and these projections are at least $P(x)$. For some pairs it is replaced by $1$. Both make the form larger. The number $\kappa_R\to\kappa$ is chosen such that the lattice sea $\Gamma_R$ with a constant direction has the energy zero per volume. We use
+\begin{equation}\label{eq:shift}
+ q(F)=\sum_a\int\!\!\int\abs{\Dq^+_{\sigma,a}F}^2\dd x\dd\nu,\qquad\int\abs{F(x+v)-F(x)}^2\dd x\le C(\abs v^2+\varepsilon^2)\,q(F)\quad(v\in\R^d),
+\end{equation}
+for all functions in $L^2$ that are constant on the small cubes, see \cite[Lemma 15.2(a)]{J}, with a larger $\varepsilon$ if necessary.
+
+The \emph{states} of the continuum and their excess $\cX$ are those of \cite[Section 2]{G}. So a state is an operator $0\le\Gamma\le1$ in $L^2(\R^d;\C^2)$ with a density $\rho$, a set $O=\{\rho>0\}$, projections $P(x)$ of rank one on $O$ with $\Gamma=P\Gamma P$, and
+\[
+ \cX(\Gamma,P)=\int\big(t-\kappa\rho+a\one_O\big)\dd x,\qquad t=\ip{\nabla F}{(P+\alpha_d(1-P))\nabla F},
+\]
+if $F$ is a function with $\Gamma(x,y)=F(x)F(y)^*$. For a unit vector $\pp$ let $P_\pp$ be the projection with the direction $\pp$, and $\Gamma_\pp$ the Fermi sea with this direction and the density $\rho_*$.
+
+\begin{proposition}\label{prop:transfer}
+For every $0<\xi\le1$ and $D\ge10$ there are $\alpha_\xi<\alpha_d$, $R_0$ and $C_0$ with the following property. ($R_0$ also depends on how fast $\varepsilon=\varepsilon(R)$ goes to zero and $\kappa_R$ to $\kappa$.) Let $R\ge R_0$, $\alpha_\xi\le\alpha'<\alpha_d$, and let $(\Gamma,P)$ be a pair on $\LL$. Let $\cS\subset\Omega$ be a set and $\pp$ a unit vector such that
+\begin{equation}\label{eq:seaS}
+ P=P_\pp\ \text{ on }\cS,\qquad\Gamma(x,y)=\Gamma_R(x,y)P_\pp\ \text{ for }x,y\in\cS .
+\end{equation}
+Let $\lambda(x)=\dist(x,\R^d\setminus\cS)$, $V_0=\abs{\{x\in\Omega:\lambda(x)\le7D\}}+\max(\cT_R(\Gamma,P),0)$ and $V_1=\abs{\{D\le\lambda\le7D\}}$. Then there is a state $(\Gamma^{\rm c},P^{\rm c})$ of the continuum with
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\cX(\Gamma^{\rm c},P^{\rm c})+a\,\abs{\Omega\setminus O^{\rm c}}\le\cT_R(\Gamma,P)+\xi V_0+CD^{-2}V_1$, where $C$ depends only on $d$,
+\item $\abs{O^{\rm c}\setminus\Omega}\le\xi V_0$, and the integral of $\abs{\rho^{\rm c}-\rho}$ over $\{\lambda\le6D\}$ is at most $\xi V_0$. For $\lambda\ge6D$ we have $\rho^{\rm c}=\rho_*$, and $\rho$ is the constant density $\rho_R$ of $\Gamma_R$, with $\rho_R\to\rho_*$ as $R\to\infty$,
+\item $\Gamma^{\rm c}=\Gamma_\pp$ on $\{\lambda\ge6D\}$, and $\rho^{\rm c}+t^{\rm c}\le C_0$ almost everywhere.
+\end{enumerate}
+\end{proposition}
+\emph{The number $V_0$ does not contain the volume of the sea. In the application it is at most a constant times the area of the surface of the region of the holes, and $V_1$ is at most $CD$ times the area.} The idea is this. We take only the low frequencies of $F$, below $1/t$, and as direction the one of this smooth function. The scale $t$ is chosen such that there is little energy in the frequencies just above $1/t$. The still higher frequencies may contain much energy, but we need only a lower bound for it, and it does not interfere with the smooth part. Places where the smooth function nearly vanishes, or where the rough part is as large as the smooth one, are cut out. We show that this is cheap.
+
+$C$ denotes constants that depend only on $d$. We write $\alpha=\alpha_d$.
+
+\subsection{Places where a smooth function nearly vanishes}
+Let $\cH$ be a Hilbert space, and let $G\in H^1(\R^d;\cH)$ have a Fourier transform that vanishes for $\abs q>2/t$, $t>0$. With $\varpi(z)=c(1+\abs z^2)^{-d}$, $\int\varpi\dd z=1$, let
+\begin{equation}\label{eq:ebar}
+ \be(x)^2=\int t^{-d}\varpi\Big(\frac{x-y}t\Big)\abs{\nabla G(y)}^2\dd y,\qquad\int\be^2\dd x=\int\abs{\nabla G}^2\dd x .
+\end{equation}
+We have
+\begin{equation}\label{eq:bernstein}
+ \abs{\nabla G}\le C\be,\quad\abs{\nabla^2G}\le\frac Ct\,\be,\quad\abs{\nabla\be}\le\frac Ct\,\be,\quad\be(x)\le C\Big(1+\frac{\abs{x-y}}t\Big)^d\be(y) .
+\end{equation}
+The last two follow from the form of $\varpi$. For the others we write $\nabla G$ as the convolution of $\nabla G$ with a Schwartz function $t^{-d}k(\cdot/t)$, whose Fourier transform is one for $\abs q\le2/t$, and use the Cauchy--Schwarz inequality with the weight $\varpi$.
+\begin{lemma}\label{lem:nodal}
+For every $\delta>0$ there is $\theta_0>0$, which depends only on $\delta$ and $d$, such that for all $\cH$, $t$ and $G$ as above
+\[
+ \int_{\{\abs G\le\theta_0\,t\,\be\}}\abs{\nabla G}^2\dd x\le\delta\int\abs{\nabla G}^2\dd x .
+\]
+\end{lemma}
+\begin{proof}
+By scaling $t=1$. Let $K$ be large. We divide $\R^d$ into unit cubes $c$ with centers $x_c$. Let $c$ be \emph{poor}, if $\int_c\abs{\nabla G}^2\le K^{-1}\be(x_c)^2$. By \eqref{eq:bernstein} the poor cubes together contribute at most $K^{-1}\sum_c\be(x_c)^2\le CK^{-1}\int\be^2$ to the left side. For the other cubes $\abs{\nabla G}\le C\be(x_c)$ on $c$. So it is enough to show: for every $K$ and $\delta'>0$ there is $\theta_0$ such that $\abs{c\cap\{\abs G\le\theta_0\be\}}\le\delta'$ for every cube that is not poor. Then the left side is at most $C(K^{-1}+K\delta')\int\abs{\nabla G}^2$, because $\be(x_c)^2\le K\int_c\abs{\nabla G}^2$.
+
+Assume that this is false. Then there are functions $G_i$, with values in $\cH_i$, for which the cube $c$ at the origin is not poor, with $\be_i(0)=1$ and $\abs{c\cap\{\abs{G_i}\le\frac1i\}}\ge\delta'$. By \eqref{eq:bernstein} $\abs{\nabla G_i(y)}\le C(1+\abs y)^d$. All derivatives of $k$ satisfy $\abs{\partial^\beta k(z)}\le C\,C^{\abs\beta}(1+\abs\beta)^{2d+2}(1+\abs z)^{-2d-2}$, because their Fourier transforms are $q^\beta\hat k(q)$, and $\hat k$ is smooth with a compact support. So $\abs{\partial^\beta\nabla G_i}\le C\,C^{\abs\beta}(1+\abs\beta)^{2d+2}$ near $c$, and since $\abs{G_i}\le\frac1i$ at some point of $c$, $G_i$ is bounded there. Therefore the functions $g_i(x,y)=\ip{G_i(x)}{G_i(y)}$ \emph{with values in $\C$} have uniformly bounded derivatives of every order near $c\times c$, with bounds for which the limit of a subsequence is real analytic. Let $g_i\to g$ with all derivatives, uniformly on $c\times c$. The function $x\mapsto g(x,x)=\lim\abs{G_i(x)}^2$ is at most $\eta$ on a set of measure at least $\delta'$ in $c$, for every $\eta>0$. So it vanishes on a set of positive measure, and since it is real analytic, it is zero on $c$. Hence $G_i\to0$ uniformly on $c$. Since $\abs{g(x,y)}\le g(x,x)^{1/2}g(y,y)^{1/2}$, also $g=0$ on $c\times c$, and
+\[
+ \int_c\abs{\nabla G_i}^2\dd x=\int_c\sum_a\partial_{x_a}\partial_{y_a}g_i(x,y)\big|_{y=x}\dd x\longrightarrow0 .
+\]
+This contradicts $\int_c\abs{\nabla G_i}^2\ge K^{-1}$.
+\end{proof}
+
+\subsection{The choice of the scale}
+We begin with the proof of Proposition~\ref{prop:transfer}. The numbers are chosen in the order $M$, $\theta$, $r$, $n_{\rm s}$, $A$, $t_0$, $\alpha_\xi$, $R$, where $M$ and $A$ are large and depend on $\xi$, and $\theta$, $r<\frac12$, $n_{\rm s}^{-1}$, $t_0$, $\alpha_d-\alpha_\xi$ are small and depend on all numbers before them. We write $\epsilon$ for all numbers that are as small as we like with such a choice.
+
+\emph{Step 0, preparations.} Let $\varphi_1$ be a function of $\lambda$ with $\varphi_1=1$ for $\lambda\le5D$, $\varphi_1=0$ for $\lambda\ge6D$ and a Lipschitz constant of at most $2/D$, taken at the points of $\LL$ and constant on the small cubes. Let $F_0=\varphi_1F$. We claim
+\begin{equation}\label{eq:apr}
+ q(F_0)+\int\abs{F_0}^2\dd x\le CV_0 .
+\end{equation}
+For a nonnegative function $f$ let $\cT_R[f]$ be \eqref{eq:T} with the weight $f(x)$ in all integrals over $x$. In $\cS$ the density $\abs F^2$ and the numbers $\abs{\Dq^\pm_{\sigma,a}F}^2$ are constant at a distance of more than $\varepsilon$ from the boundary. So by the choice of $\kappa_R$
+\begin{equation}\label{eq:zerosea}
+ \cT_R[f]=0\ \text{ if }\supp f\subset\{\lambda\ge1\},\qquad\text{so}\quad\cT_R(\Gamma,P)=\cT_R[f]\ \text{ if }f=1\text{ on }\{\lambda\le1\} .
+\end{equation}
+With $f=\one(\lambda\le6D)$, and since the energy of the sea is at most $C$ per volume, the part of $q(F)$ in $\{\lambda\le6D\}$ is at most $C\,\cT_R(\Gamma,P)+CV_0+C\int\varphi_1^2\abs F^2$. $q(F_0)$ is at most twice this part plus $CD^{-2}\int_{\lambda\le6D+1}\abs F^2$. (The density of the sea is at most $C$, and where $\varphi_1<1$ we are in the sea.) For the trace let $0<b\le1$ and $k_b=b^{-d}k(\cdot/b)$ with a smooth function $k\ge0$ with compact support and $\int k=1$. By \eqref{eq:FP} $\int\abs{k_b*F_0}^2\dd x$ is the trace of $k_b\varphi_1\Gamma\varphi_1k_b$, and this is at most $\Tr k_b\one_{\Omega\cap\{\lambda\le6D\}}k_b\le Cb^{-d}V_0$. With \eqref{eq:shift}
+\begin{equation}\label{eq:mass}
+ \int\abs{F_0}^2\dd x\le C(b^2+\varepsilon^2)\,q(F_0)+Cb^{-d}V_0 .
+\end{equation}
+For small $b$ this gives \eqref{eq:apr}.
+
+\emph{Places with much energy.} Let $S$ be the union of the unit cubes $K$ of a grid in which $\int_K\abs{F_0}^2$ plus the part of $q(F_0)$ in $K$ is larger than $A$. For large $A$ each of them contains a point with $\lambda\le\varepsilon$, because the density and the energy per volume in the sea are at most $C$. By \eqref{eq:apr} there are at most $CV_0/A$ of them. We remove the holes near $S$, that is, we multiply $F$ by the function $\chi_S$ of \cite[Section 15]{J}. By \cite[(15.1)]{J}, which holds for every union $S$ of unit cubes, this costs at most $C$ for every cube of $S$ and $\epsilon V_0$. It changes $F$ only at a distance of less than $4$ from $S$, that is, for $\lambda<4+\sqrt d+C\varepsilon<6$. So at the cost of $(CA^{-1}+\epsilon)V_0$, and with $\{\lambda>6\}$ in place of $\cS$, we may assume that
+\begin{equation}\label{eq:local}
+ \int_K\abs{F_0}^2\dd x\le A\qquad\text{for all unit cubes }K .
+\end{equation}
+$\Omega$ is not changed, and $\Tr\Gamma$ decreases by at most $\int_{\{\dist(x,S)\le4\}}\abs{F_0}^2$, which by \eqref{eq:mass} for the part of $F_0$ near $S$ is at most $Cb^2V_0+Cb^{-d}V_0/A\le\epsilon V_0$. In the following $\Gamma$, $F$, $\cS$ and $\lambda$ are the new ones, and $\lambda_{\rm o}$ is the old function $\lambda$. \emph{$V_0$ and $V_1$ are still the numbers that belong to the old pair.} We have $\lambda_{\rm o}-6\le\lambda\le\lambda_{\rm o}$ and $6D+6\le7D$. So the places with $\lambda\le6D$ lie in $\{\lambda_{\rm o}\le7D\}$, the layer $\{D\le\lambda\le4D\}$ lies in $\{D\le\lambda_{\rm o}\le7D\}$, and where $\lambda_{\rm o}\ge6D$ we have $\lambda\ge4D$, and there the new state will be the sea $\Gamma_\pp$. If $F_0=0$, then $\cS$ is empty and $\Gamma=0$, and we take $\Gamma^{\rm c}=0$. So let $F_0\ne0$.
+
+\emph{Step 1, the scale.} Let $\hat L$ be a smooth radial function with $0\le\hat L\le1$, $\hat L(q)=1$ for $\abs q\le1$ and $\hat L(q)=0$ for $\abs q\ge2$, and let $L_t$ be the operator with the symbol $\hat L(tq)$. Let $t_i=t_0r^i$, $0\le i\le n_{\rm s}$. In the Fourier transform $q(F_0)$ is the integral of $\abs{\hat F_0(q)}^2$ with the weight $\sum_a\int\sigma^{-2}(2-2\cos\sigma q_a)\dd\nu$, which is at least $\frac12q^2$ for $\abs q\le2/t_{n_{\rm s}}$ if $\varepsilon$ is small. Every $q$ lies in at most two of the shells $1/t_i\le\abs q\le2/t_{i+1}$. So there is an $i<n_{\rm s}$ such that with $t=t_i$ and $t'=t_{i+1}=rt$
+\begin{equation}\label{eq:band}
+ \int_{1/t\le\abs q\le2/t'}q^2\abs{\hat F_0}^2\dd q\le\frac4{n_{\rm s}}\,q(F_0)\le\frac C{n_{\rm s}}V_0 .
+\end{equation}
+Let
+\[
+ G=L_tF_0,\qquad H=F_0-G=H_{\rm b}+H_{\rm h},\qquad H_{\rm b}=(L_{t'}-L_t)F_0,\quad H_{\rm h}=(1-L_{t'})F_0 .
+\]
+By \eqref{eq:band} and \eqref{eq:shift}, where $1-L_{t'}$ is a mean of differences with the weight of a Schwartz function,
+\begin{equation}\label{eq:H}
+ \begin{gathered}
+ \int\abs{\nabla G}^2\dd x\le CV_0,\qquad\norm{\nabla H_{\rm b}}^2\le\frac C{n_{\rm s}}V_0,\qquad\norm{H_{\rm h}}^2\le C(t'^2+\varepsilon^2)V_0,\\
+ \norm H^2\le C\,t^2\Big(\frac1{n_{\rm s}}+r^2\Big)V_0 .
+ \end{gathered}
+\end{equation}
+
+\subsection{The new function}
+\emph{Step 2, what is cut out.} Let $\be$ belong to $G$ as in \eqref{eq:ebar}, and let
+\[
+ \bar h(x)^2=\int(\theta t)^{-d}\varpi_1\Big(\frac{x-y}{\theta t}\Big)\abs{H(y)}^2\dd y,\qquad\varpi_1(z)=c(1+\abs z^2)^{-d-2},\quad\int\varpi_1=1 .
+\]
+So $\abs{\nabla\bar h}\le C\bar h/(\theta t)$ and $\int\bar h^2=\norm H^2$. Let $\eta$ be a smooth function with $0\le\eta\le1$, $\eta=0$ on $(-\infty,1]$, $\eta=1$ on $[2,\infty)$, and
+\[
+ \chi=\eta\Big(\frac{\abs G}{M\theta t\,\be}\Big)\,\eta\Big(\frac{\abs G}{M\bar h}\Big).
+\]
+We claim that for small $\theta$, depending on $M$, and then small $r$ and $n_{\rm s}^{-1}$
+\begin{equation}\label{eq:cutcost}
+ \int\abs{\nabla\chi}^2\abs G^2\dd x+\int_{\{\chi<1\}}\Big(\abs{\nabla G}^2+t^{-2}\abs G^2\Big)\dd x\le\epsilon V_0 .
+\end{equation}
+Let $N_1=\{\abs G\le2M\theta t\be\}$ and $N_2=\{\abs G\le2M\bar h\}\setminus N_1$. On $N_1$ the gradient of the first factor is, multiplied with $\abs G$, at most $C(\abs{\nabla G}+M\theta\be)$ by \eqref{eq:bernstein}. If $2M\theta\le\theta_0(\delta)$, Lemma~\ref{lem:nodal} gives $\int_{N_1}\abs{\nabla G}^2\le\delta CV_0$, and $\int_{N_1}t^{-2}\abs G^2\le4M^2\theta^2\int\be^2$. On $N_2$ we have $\abs{\nabla G}\le C\be\le C\abs G/(M\theta t)$. So everything on $N_2$, and the gradient of the second factor also on $N_1$, is at most $C(\theta t)^{-2}\abs G^2$ on the set $\{\abs G\le2M\bar h\}$, and the integral is at most $CM^2(\theta t)^{-2}\norm H^2\le CM^2\theta^{-2}(n_{\rm s}^{-1}+r^2)V_0$ by \eqref{eq:H}. (On $N_1$ the term $\abs{\nabla G}$ in the gradient of the second factor has been estimated before.) This proves \eqref{eq:cutcost}. We also have $\abs{\nabla\chi}\le C/(\theta t)$ everywhere. For the first factor this follows from \eqref{eq:bernstein}. Where the gradient of the second factor counts, we have $M\theta t\,\be\le\abs G\le2M\bar h$, so $\abs{\nabla G}\le C\be\le C\bar h/(\theta t)$.
+
+\emph{Step 3, the direction.} Let $x$ be a point with $\chi(x)>0$, so $\abs{G(x)}\ge M\theta t\,\be(x)$ and $\abs{G(x)}\ge M\bar h(x)$, and let $B$ be the ball around $x$ with the radius $\theta t$. Then by \eqref{eq:bernstein}
+\begin{equation}\label{eq:nearG}
+ \int_B\abs{F_0(y)-G(x)}^2\dd y\le2\int_B\abs H^2\dd y+2\int_B\abs{G(y)-G(x)}^2\dd y\le\frac C{M^2}\,\abs B\,\abs{G(x)}^2 .
+\end{equation}
+Let $\mu_1\ge\mu_2\ge0$ be the eigenvalues of the $2\times2$ matrix $G(x)G(x)^*$, so $\mu_1+\mu_2=\abs{G(x)}^2$. Since $(1-P(y))F_0(y)=0$, we have $\abs{(1-P(y))G(x)}\le\abs{G(x)-F_0(y)}$. By \eqref{eq:nearG} there is a $y\in B$ for which this is at most $\frac CM\abs{G(x)}$. So $P(y)\ne0$, and
+\begin{equation}\label{eq:mu2}
+ \mu_2\le\abs{(1-P(y))G(x)}^2\le\frac C{M^2}\,\mu_1 .
+\end{equation}
+Let $P'(x)$ be the projection onto the eigenvector for $\mu_1$. On $\{\chi>0\}$ it is a smooth function, with
+\begin{equation}\label{eq:dP}
+ \abs{\nabla P'}\le C\,\frac{\abs{\nabla G}}{\abs G}\le\frac C{M\theta t} .
+\end{equation}
+For the points $y\in B$ we have $\mu_1^{1/2}\abs{(1-P(y))P'(x)}=\abs{(1-P(y))P'(x)G(x)}\le\abs{G(x)-F_0(y)}+\mu_2^{1/2}$. Since $\abs{P(y)-P'(x)}^2\le2\abs{(1-P(y))P'(x)}^2$, also if $P(y)=0$, we get
+\begin{equation}\label{eq:PP}
+ \int_B\abs{P(y)-P'(x)}^2\dd y\le\frac C{M^2}\,\abs B,\qquad\abs{B\setminus\Omega}\le\frac C{M^2}\,\abs B .
+\end{equation}
+If $y\in B$ and $\chi(y)>0$, then $\abs{G(y)-G(x)}\le\frac CM\abs{G(x)}$, so $\abs{P'(y)-P'(x)}\le\frac CM$. The points with $\chi>0$ satisfy $\lambda\le6D+1$. In fact, if $F_0=0$ on $B$, then $H=-G$ there, and $\bar h(x)\ge c\abs{G(x)}$ by \eqref{eq:bernstein}, because $\abs{G(x)}\ge M\theta t\be(x)$. So $\chi(x)=0$ for large $M$. We cover $\{\chi>0\}$ by balls of the radius $\frac12\theta t$ with centers in a grid, and use \eqref{eq:PP} for one point $x$ with $\chi(x)>0$ in each of them, if there is one. By \eqref{eq:bernstein} $\be$ is constant on these balls, up to a factor $C$. So
+\begin{equation}\label{eq:PPint}
+ \int_{\{\chi>0\}}\abs{P-P'}^2\,\be^2\dd x\le\frac C{M^2}V_0,\qquad\abs{\{\chi>0\}\setminus\Omega}\le\frac C{M^2}V_0 .
+\end{equation}
+
+\emph{Step 4, the function.} On $\{\chi>0\}$ let $\tilde F=\chi P'G$, and $\tilde F=0$ elsewhere. The operator with the kernel $\tilde F(x)\tilde F(y)^*$ is $\chi P'L_t\,\varphi_1\Gamma\varphi_1\,L_tP'\chi$, so it lies between $0$ and $1$, and its values lie in the lines of $P'$. We have
+\begin{equation}\label{eq:close}
+ \int\abs{\tilde F-F_0}^2\dd x\le\epsilon V_0 .
+\end{equation}
+In fact, $\abs{F_0-G}=\abs H$, $\abs{G-P'G}^2=\mu_2\le CM^{-2}\abs G^2$ where $\chi>0$, and $\int_{\{\chi<1\}}\abs G^2\le\epsilon V_0$ by \eqref{eq:cutcost}. By $\Gamma\le1$ and $\int\abs{t^{-d}k(\cdot/t)}^2\le Ct^{-d}$ we have $\abs G^2\le Ct^{-d}$, and $\abs{\nabla G}^2\le Ct^{-d-2}$. With \eqref{eq:dP} this shows that $\abs{\tilde F}^2+\abs{\nabla\tilde F}^2$ is bounded by a number that depends only on $t$, $\theta$ and $M$.
+
+\subsection{The energy}
+\emph{Step 5, the energy of the new function.} Let $A'=P'+\alpha(1-P')$ on $\{\chi>0\}$. We show that there
+\begin{equation}\label{eq:newen}
+ \ip{\nabla(P'G)}{A'\nabla(P'G)}\le\Big(1+\frac CM\Big)\ip{\nabla G}{A'\nabla G}+\frac CM\abs{\nabla G}^2 .
+\end{equation}
+From $P'^2=P'$ we get $P'(\nabla P')=(\nabla P')(1-P')$. So $P'\nabla(P'G)=P'\nabla G+(\nabla P')(1-P')G$, and the last term is at most $C\frac{\abs{\nabla G}}{\abs G}\mu_2^{1/2}\le\frac CM\abs{\nabla G}$. Moreover $(1-P')\partial_a(P'G)=(1-P')(\partial_aP')P'G$. If we differentiate $GG^*P'=\mu_1P'$ and multiply with $1-P'$ from the left, we get
+\[
+ (\mu_1-\mu_2)(1-P')\partial_aP'=(1-P')\big(\partial_aG\,G^*+G\,\partial_aG^*\big)P' .
+\]
+We multiply with $P'G$ from the right. The operator $G^*P'G$ on $\cR$ has the norm $\mu_1$, and $\abs{(1-P')G}=\mu_2^{1/2}$, $\norm{P'G}=\mu_1^{1/2}$. So
+\[
+ (\mu_1-\mu_2)\abs{(1-P')\partial_a(P'G)}\le\mu_1\abs{(1-P')\partial_aG}+\mu_2^{1/2}\mu_1^{1/2}\abs{\partial_aG},
+\]
+and \eqref{eq:newen} follows with \eqref{eq:mu2}. With \eqref{eq:cutcost}, and with the Cauchy--Schwarz inequality for the terms with $\chi\nabla\chi$, we get for every Lipschitz function $\varphi$ with $0\le\varphi\le1$
+\begin{equation}\label{eq:newen2}
+ \int\varphi^2\ip{\nabla\tilde F}{A'\nabla\tilde F}\dd x\le\int\varphi^2\chi^2\ip{\nabla G}{A'\nabla G}\dd x+\epsilon V_0 .
+\end{equation}
+
+\emph{Step 6, the energy of the old function.} Let $\varphi$ be a function of $\lambda$ with $0\le\varphi\le1$, $\varphi=1$ for $\lambda\le3D$ and $\varphi=0$ for $\lambda\ge4D$, with a gradient of at most $C/D$. The integrand in the first term of \eqref{eq:T} is not negative. So this term with the weight $\varphi^2$ is at least the one with the weight $\varphi^2\chi^2$, and $F=F_0$ at all points that occur. For $v=g+h'$ we have $\ip v{A_xv}\ge\ip g{A_xg}+2\re\ip{A_xg}{h'}$. \emph{Here the energy of the rough part is dropped, and this is allowed because $A_x\ge0$.} We use this for $g=\Dq G$ and $h'=\Dq H$, where we write $\Dq$ for $\Dq^\pm_{\sigma,a}$. Let $A''=1-(1-\alpha')(1-P')$. By \eqref{eq:bernstein} $\abs{\Dq G}\le C\be$, and $\int\!\int\abs{\Dq H}^2\dd x\dd\nu\le CV_0$. So by \eqref{eq:PPint} the change from $A_x$ to $A''$ costs at most
+\[
+ C\int_{\{\chi>0\}}\abs{P-P'}\big(\abs{\Dq G}^2+\abs{\Dq G}\abs{\Dq H}\big)\dd x\le\frac CMV_0
+\]
+in the mean over $\sigma$. The function $Y=\varphi^2\chi^2A''\Dq G$ satisfies $\norm Y^2\le CV_0$, and by \eqref{eq:bernstein}, \eqref{eq:dP} and the bound for $\nabla\chi$ in Step 2 $\norm{\nabla Y}^2\le C(\theta t)^{-2}V_0$. Hence
+\begin{align*}
+ \Big|\int\ip Y{\Dq H}\dd x\Big|&\le\norm Y\norm{\Dq H_{\rm b}}+\norm{\Dq^*Y}\norm{H_{\rm h}}\\
+ &\le C\Big(n_{\rm s}^{-1/2}+\frac{t'+\varepsilon}{\theta t}\Big)V_0\le C\Big(n_{\rm s}^{-1/2}+\frac{2r}\theta\Big)V_0 .
+\end{align*}
+\emph{So the smooth part and the rough part do not interfere.} Finally $\abs{\Dq^\pm_{\sigma,a}G\mp\partial_aG}\le C\frac\varepsilon t\be$. Together
+\begin{equation}\label{eq:olden}
+ \frac12\sum_{a,\pm}\int\!\!\int\varphi^2\ip{\Dq^\pm_{\sigma,a}F}{A_x\Dq^\pm_{\sigma,a}F}\dd x\dd\nu\ge\int\varphi^2\chi^2\ip{\nabla G}{A''\nabla G}\dd x-\epsilon V_0 ,
+\end{equation}
+and $A''\ge A'-(\alpha-\alpha')$. From \eqref{eq:newen2}, \eqref{eq:olden}, \eqref{eq:close} and \eqref{eq:PPint} we get with $\tilde\rho=\abs{\tilde F}^2$, $\tilde t=\ip{\nabla\tilde F}{A'\nabla\tilde F}$ and \eqref{eq:zerosea}
+\begin{equation}\label{eq:almost}
+ \int\varphi^2\big(\tilde t-\kappa\tilde\rho+a\one_{\{\chi>0\}}+a\one_{\Omega\setminus\{\chi>0\}}\big)\dd x\le\cT_R[\varphi^2]+\epsilon V_0=\cT_R(\Gamma,P)+\epsilon V_0 .
+\end{equation}
+
+\subsection{The sea}
+\emph{Step 7, the function in the sea.} For $\lambda\ge D$ the function $\tilde F$ is nearly a sea with the direction $\pp$. We need this for $D\le\lambda\le4D$. By \eqref{eq:seaS} there is an isometry on $\cR$, after an enlargement of $\cR$, such that $F_0(y)=F_\pp(y)$ for all $y$ with $0<\lambda(y)<5D$, where $F_\pp$ belongs in the same way to the operator $\Gamma_RP_\pp$ on the whole lattice. Let first $x$ be a point with $\frac12D\le\lambda(x)\le\frac92D$. Then $F_0=F_\pp$ in the ball with radius $\frac12D$ around $x$. The kernel of $L_t$ is at most $C_Nt^{-d}(1+\abs z/t)^{-N}$, so with \eqref{eq:local}
+\[
+ \abs{L_tF_0(x)-L_tF_\pp(x)}+\abs{\nabla L_tF_0(x)-\nabla L_tF_\pp(x)}\le C_N\,A^{1/2}\,t^N .
+\]
+The operator $\Gamma_R$ contains only momenta in a fixed ball, where $\hat L(tq)=1$. So $L_tF_\pp$ is, up to an error that goes to zero as $R\to\infty$ (from the small cubes on which $F_\pp$ is constant), the function that belongs to the operator $\one(q\in\mathcal M_R)P_\pp$ in the continuum, where $\mathcal M_R$ is the set of the momenta of $\Gamma_R$. The measure of the symmetric difference of $\mathcal M_R$ and the ball $\{q^2<\kappa\}$ goes to zero. So for $\frac12D\le\lambda\le\frac92D$
+\begin{equation}\label{eq:insea}
+ \abs{(1-P_\pp)G}+\abs{\nabla(1-P_\pp)G}+\big|\abs G^2-\rho_*\big|+\abs{\nabla\abs G^2}+\big|\abs{\nabla G}^2-\kappa\rho_*+a\big|\le\epsilon_1 ,
+\end{equation}
+where $\epsilon_1$ is as small as we like if $t_0$ is small depending on $A$, and then $R$ is large. In the same way $\abs H=\abs{F_0-G}\le\epsilon_1$ at these points, because $F_0=F_\pp$ and $L_tF_\pp=F_\pp$ up to an error that goes to zero. For $\be$ and $\bar h$ the weights decay only like a power. Let $D\le\lambda(x)\le4D$. The points at a distance of at most $\frac12D$ from $x$ satisfy \eqref{eq:insea}. With \eqref{eq:local} the cubes at a larger distance contribute at most $CA\,t^{d-2}$ to $\be(x)^2$ and at most $CA\,(\theta t)^{d+4}$ to $\bar h(x)^2$. So $\be\le CA^{1/2}$ and $\bar h\le C\epsilon_1$ for $D\le\lambda\le4D$. Hence $\chi=1$ for small $t_0$, and the direction $\nn'$ of $P'$ satisfies $\abs{\nn'-\pp}+\abs{\nabla\nn'}\le C\epsilon_1$.
+
+\emph{Step 8, the state.} For $D\le\lambda\le2D$ let $\nn''$ be the normalized vector $(1-\omega)\nn'+\omega\pp$, where $\omega$ is a function of $\lambda$ that goes from $0$ to $1$, and $\nn''=\pp$ for $2D\le\lambda\le4D$. We replace $P'$ by the projection $P''$ with the direction $\nn''$ in the definition of $\tilde F$ in this set. By \eqref{eq:insea} this changes the integral in \eqref{eq:almost} by at most $C\epsilon_1V_0$. Now let $\varphi=\cos$ and $\psi=\sin$ of a function of $\lambda$, with $\varphi=1$ for $\lambda\le3D$ and $\varphi=0$ for $\lambda\ge4D$. We define
+\[
+ \Gamma^{\rm c}=\varphi\,\tilde F\tilde F^*\varphi+\psi\,\Gamma_\pp\,\psi .
+\]
+Where both terms are present, both have the direction $\pp$, and $\varphi^2+\psi^2=1$. So this is a state, with $P^{\rm c}=P''$ or $P_\pp$ and $O^{\rm c}\subset\{\chi>0,\lambda\le4D\}\cup\{\lambda>3D\}$. By \cite[(2.3), (2.4), (2.5)]{G}
+\begin{align*}
+ \cX(\Gamma^{\rm c},P^{\rm c})&\le\int\varphi^2\big(\tilde t-\kappa\tilde\rho+a\one_{\{\chi>0\}}\big)\dd x+\frac12\int\nabla\varphi^2\cdot\nabla\tilde\rho\dd x+\int\abs{\nabla\varphi}^2\tilde\rho\dd x+\rho_*\int\abs{\nabla\psi}^2\dd x\\
+ &\le\cT_R(\Gamma,P)-a\,\abs{\Omega\setminus O^{\rm c}}+\epsilon V_0+CD^{-2}V_1 .
+\end{align*}
+Here we have used that $\{\chi>0\}$ contains all points with $D\le\lambda\le4D$, so that $\varphi=1$ on $\Omega\setminus O^{\rm c}$. This is (a). (b) follows from \eqref{eq:close}, \eqref{eq:PPint} and \eqref{eq:insea}, since $\int\abs{\abs{\tilde F}^2-\abs{F_0}^2}\le\norm{\tilde F-F_0}(\norm{\tilde F}+\norm{F_0})$. (c) is clear from the construction and from the bounds in Step 4. \qed
+
+
+
+\section{One ball}\label{sec:ball}
+In this section we go from the one-body pairs of Proposition~\ref{l:prop:pairs} to states of the continuum with Proposition~\ref{prop:transfer}, and use \cite{G} for them. States, the excess $\cX$, the densities $\rho,t$ and the sets $O$ are those of \cite[Section 2]{G}. $C$ depends only on $d$. We write $\Sigma_*=\sigma_d\,\abs{\partial B_*}$.
+
+\subsection{The sea of the torus and the sea of the infinite lattice}
+The pairs of Proposition~\ref{l:prop:pairs} contain the sea $\Gamma_{R,\Lambda}$ of the torus. In Proposition~\ref{prop:transfer} it has to be the sea $\Gamma_R$ of the infinite lattice. For a function $v$ on the lattice with values in $\C^2$ and an operator $\gamma$ with a scalar kernel let $v\gamma v^*$ be the operator with the kernel $\gamma(x,y)\,v(x)v(y)^*$. In this section $\cT$ is the form $\cT^{\alpha'}$ of Section~\ref{l:sec:pairs} with $\alpha_0\le\alpha'<\alpha_d$.
+\begin{lemma}\label{s:lem:sea}
+There are $C$, $R_0$, $l_0$ such that the following holds for $R\ge R_0$ and $l\ge l_0$. $C$ depends only on $d$. Let $v_k$ be finitely many functions on the infinite lattice with values in $\C^2$ that vanish outside of a cube of the side $l-1$. Let $\hat\Gamma\ge0$,
+\[
+ \Gamma=\hat\Gamma+\sum_kv_k\Gamma_{R,\Lambda}v_k^*,\qquad\Gamma'=\hat\Gamma+\sum_kv_k\Gamma_Rv_k^*,
+\]
+and let $0\le\Gamma\le P$, $0\le\Gamma'\le P$. Then
+\[
+ \abs{\cT(\Gamma',P)-\cT(\Gamma,P)}+\abs{\Tr\Gamma'-\Tr\Gamma}\le\frac Cl\big(\cT(\Gamma,P)+\Tr\Gamma\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathsf h$ be the function in \cite[Section 4.1]{J} and $\mathcal M=\{q:\mathsf h(q)<\kappa_R\}$. Both seas consist of the momenta in $\mathcal M$, for $\Gamma_{R,\Lambda}$ only of those in $\frac{2\pi}l\Z^d$. For large $R$ the set $\mathcal M$ lies in a fixed ball, and $\mathsf h$ is there as close to $q^2$ as we like, with its derivatives. So $\mathcal M$ is nearly a ball, and the area of its boundary is bounded. Moreover $\mathcal M=-\mathcal M$. Let $\mathsf k_l(z)$ and $\mathsf k(z)$ be the kernels of $\Gamma_{R,\Lambda}$ and $\Gamma_R$, multiplied with $R^d$, at two points with the difference $z$. They are real, and
+\[
+ \mathsf k_l(z)=\frac1{l^d}\sum_{q\in\mathcal M\cap\frac{2\pi}l\Z^d}\cos(q\cdot z),\qquad\mathsf k(z)=\frac1{(2\pi)^d}\int_{\mathcal M}\cos(q\cdot z)\dd q .
+\]
+The first one is a Riemann sum for the second one. For a smooth function $u$ in place of the cosine the difference of the sum and the integral is at most $\frac Cl\sup(\abs u+\abs{\nabla u})$, including the cubes of the mesh that meet the boundary of $\mathcal M$. We use this for $u=1$ and for $u(q)=1-\cos(q\cdot z)$ with $\abs z\le1$, where $\abs u+\abs{\nabla u}\le C\abs z^2$ on $\mathcal M$. So
+\begin{equation}\label{s:eq:kernels}
+ \abs{\mathsf k_l(0)-\mathsf k(0)}\le\frac Cl,\qquad\Big|\big(\mathsf k_l(0)-\mathsf k_l(z)\big)-\big(\mathsf k(0)-\mathsf k(z)\big)\Big|\le\frac{C\abs z^2}l .
+\end{equation}
+
+$\cT$ is an affine function of $\Gamma$, and the kinetic energy of a sum is the sum of the kinetic energies. So $\hat\Gamma$ and the volume term give the same for $\Gamma$ and $\Gamma'$. Let $z=\sigma\boldsymbol e_a$, $y=x+z$, and let $\mathsf A=\mathsf A(x,y)$ be the matrix in the form $\cT$ for this pair, $\alpha'\le\mathsf A\le1$. As in \cite[(13.2)]{J} the pair contributes to the kinetic energy of $v\Gamma_Rv^*$ the number $\sigma^{-2}$ times
+\begin{equation}\label{s:eq:modulated}
+ \ip{v(y)-v(x)}{\mathsf A\,(v(y)-v(x))}\,\mathsf k(z)+\big(\ip{v(x)}{\mathsf Av(x)}+\ip{v(y)}{\mathsf Av(y)}\big)\big(\mathsf k(0)-\mathsf k(z)\big),
+\end{equation}
+and for $\Gamma_{R,\Lambda}$ the same with $\mathsf k_l$. Let
+\[
+ q_v=\sum_k\sum_a\int\!\!\int\sigma^{-2}\abs{v_k(x+\sigma\boldsymbol e_a)-v_k(x)}^2\dd x\dd\nu(\sigma),\qquad n_v=\sum_k\int\abs{v_k}^2\dd x .
+\]
+By \eqref{s:eq:kernels} and $\sigma\le1$ the two kinetic energies differ by at most $\frac Cl(q_v+n_v)$, and the traces by at most $\frac Cln_v$. On the other hand all terms in \eqref{s:eq:modulated} are nonnegative, and $\mathsf k_l(z)\ge\frac12\mathsf k(0)\ge c$ for the shifts $z$ in the form, if $R$ and $l$ are large. So $cn_v\le\Tr\Gamma$, and $c\alpha'q_v$ is at most the kinetic energy of $\Gamma$, which is $\cT(\Gamma,P)+\kappa_R\Tr\Gamma-a\abs\Omega$. So $q_v+n_v\le C\big(\cT(\Gamma,P)+\Tr\Gamma\big)$, because $\cT(\Gamma,P)\ge\cT^{\alpha_0}(\Gamma,P)\ge0$ on the infinite lattice, see Section~\ref{l:sec:pairs}. This is the claim.
+\end{proof}
+\emph{The error is a small part of the energy and of the number of the holes. No property of the functions $v_k$ is needed.}
+
+\subsection{States of the continuum from a many-body state}
+\begin{proposition}\label{s:prop:states}
+For every $0<\zeta_2\le1$ there are numbers $b,\dots,s_1$ for the leaves as in Proposition~\ref{l:prop:pairs}, where $b$ can be chosen as small as we like, and $C_0$, $R_*$, $h_*$ and $C_{**}$ with the following property. Let $R\ge R_*$, $h\ge h_*$, $l\ge C_{**}h^{1/d}$, and let $f$ be a normalized state with the charge $h$ and $X_f\le(\Sigma_*+1)h^{1-1/d}$. There are, on the probability space of the leaves, of $\omega$ and of the cuts $t$ of the torus, random states $(\Gamma^{\rm c},P^{\rm c})$ of the continuum with the sets $O^{\rm c}$ and traces $n$, and an event $\mathsf G$ with $\Prob(\mathsf G)\ge1-\zeta_2$, such that
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\E\,\cX(\Gamma^{\rm c},P^{\rm c})\le X_f+\zeta_2h^{1-1/d}$ and $\rho^{\rm c}+t^{\rm c}\le C_0$ almost everywhere,
+\item in the event $\mathsf G$ we have $\abs{n-h}\le\zeta_2h$, and $\abs{O^{\rm c}\triangle\sfF}\le\zeta_2h$, where the torus is cut open at the planes given by $t$ and regarded as a cube in $\R^d$, and $\sfF$ is the union of the full cubes of the leaf.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We use Proposition~\ref{l:prop:pairs} with $C_3=\Sigma_*+1$ and a small $\zeta_1$ depending on $\zeta_2$. The numbers are chosen in the order $\zeta_1$, $b$, $w$, $\dots$, $c_5$, then $D\ge\max(10,w,C\zeta_1^{-1}b^{-(d-1)/d})$, $s_1\ge\max(s_*,100(7D+5w))$, $\xi$, $\alpha'$, $\dots$, $R$, and at last $C_{**}$ and $h_*$. Here $\xi$ is the number in Proposition~\ref{prop:transfer}. It is small depending on $\zeta_1$, $D$ and the number $C_*$ of Proposition~\ref{l:prop:pairs}, and then $\alpha'$ is so close to $\alpha_d$ that Proposition~\ref{prop:transfer} holds. \emph{This is possible, because $C_*$ does not depend on $\alpha'$.}
+
+\emph{The pairs.} $I_\omega$ is a union of boxes in $\sfF$, so $\abs{I_\omega}\le v(\sfF)\le2h/\rho_*$ for \emph{every} leaf by \eqref{l:eq:volF}. The trace of $\Gamma_\omega$ is at most $C\abs{I_\omega}+\Tr\one_{\Lambda\setminus\cS_\omega}\Gamma_\omega$, so by Proposition~\ref{l:prop:pairs}(d) its mean is at most $Ch$ for large $h$. We cut the torus as in \eqref{l:eq:cut}, and get operators $\xi_t\Gamma_\omega\xi_t\le P_{\omega,t}$ on the infinite lattice, which vanish outside of a cube of the side $l-1$. By the construction in \cite[Section 15.3]{J}, which is also used for $d=2$ in \cite[Proposition 7.4]{K}, $\Gamma_\omega$ is the sum of an operator $\tilde F\tilde F^*$, which does not contain the sea, and of $\sum_kv_k\Gamma_{R,\Lambda}v_k^*$ with $v_k=\psi\theta_k\chi_k$. Let $\Gamma_{\omega,t}$ be the operator $\xi_t\Gamma_\omega\xi_t$ with the sea $\Gamma_R$ of the infinite lattice in place of $\Gamma_{R,\Lambda}$. Then $0\le\Gamma_{\omega,t}\le P_{\omega,t}$ by the same argument as there, which uses only $0\le\Gamma_R\le1$. The form $\cT$ is not negative on the infinite lattice, see Section~\ref{l:sec:pairs}. So with Lemma~\ref{s:lem:sea}, for the functions $\xi_tv_k$, and \eqref{l:eq:cut} the numbers $\cT_t=\cT(\Gamma_{\omega,t},P_{\omega,t})\ge0$ satisfy
+\[
+ \E\,\cT_t\le\Big(1+\frac Cl\Big)\E\,\cT(\xi_t\Gamma_\omega\xi_t,P_{\omega,t})+\frac Cl\,\E\Tr\Gamma_\omega\le\Big(1+\frac Cl\Big)\E\,\cT(\Gamma_\omega,P_\omega)+\frac Clh\le X_f+2\zeta_1h^{1-1/d},
+\]
+because $\frac hl\le C_{**}^{-1}h^{1-1/d}$. Let $\cS$ be the set of the points $x\in\cS_\omega$ with $\xi_t(x)=1$. By Proposition~\ref{l:prop:pairs}(c) it satisfies \eqref{eq:seaS}. Let $\lambda$, $V_0$, $V_1$ be as in Proposition~\ref{prop:transfer}. Let $\mathfrak a$ be the area of the boundary of $I_\omega$, and $\mathfrak b$ the volume of the points of $I_\omega$ with a distance of at most $7D+5$ from the planes at which the torus is cut. In the mean over $t$ we have $\E\mathfrak b\le\frac{CD}l\abs{I_\omega}\le CDC_{**}^{-1}h^{1-1/d}$. Since $I_\omega$ and its complement consist of boxes with sides of at least $\frac14s_1$, and $s_1$ is larger than $100(7D+5w)$, the points of $I_\omega$ at a distance of at most $7D+5w$ from its boundary have a volume of at most $CD\mathfrak a$ (with $D\ge w$). So
+\[
+ V_1\le CD\,\mathfrak a+\mathfrak b,\qquad V_0\le CD\,\mathfrak a+\mathfrak b+\abs{\Omega_\omega\setminus I_\omega}+\cT_t ,
+\]
+and by Proposition~\ref{l:prop:pairs}(b), (d) and \eqref{l:eq:meanpay}
+\[
+ \E V_0\le C_DC_*h^{1-1/d},\qquad D^{-2}\,\E V_1\le\frac CDb^{-(d-1)/d}h^{1-1/d}+\frac{C}{DC_{**}}h^{1-1/d}\le C\zeta_1h^{1-1/d} .
+\]
+
+\emph{The energy.} The form $\cT$ is at least $\cT_R$ in \eqref{eq:T}. Proposition~\ref{prop:transfer} gives states with (a), since $\xi\,\E V_0\le\zeta_1h^{1-1/d}$. The bound $C_0$ depends only on $\xi$ and $D$.
+
+\emph{The numbers.} The mean values of $V_0$, $V_1$, $\cT_t$, $D\mathfrak a$, $\mathfrak b$, $\abs{\Omega_\omega\setminus I_\omega}$, $v(\sfF\setminus I_\omega)$, $\Tr\one_{\Lambda\setminus\cS_\omega}\Gamma_\omega$ and of the change of the trace in Lemma~\ref{s:lem:sea} are at most $C'h^{1-1/d}$ with a number $C'$ that does not depend on $h$. So for large $h$ all of them are at most $\zeta_1h$ with a probability of at least $1-\zeta_1$. By Proposition~\ref{l:prop:pairs}(e) also $\abs{\rho_*v(\sfF)-h}\le\zeta_1h$ with a probability of at least $1-\zeta_1$. Let $\mathsf G$ be the event that all these estimates hold. Its probability is at least $1-2\zeta_1\ge1-\zeta_2$. In this event the trace of $\Gamma_{\omega,t}$ is $\rho_*v(\sfF)$ up to $C\zeta_1h$. In fact, on $\cS$ the density is the one of $\Gamma_R$, which is $\rho_*+\epsilon_R$. The trace outside of $\cS$ is at most the trace of $\Gamma_\omega$ outside of $\cS_\omega$, plus $C\mathfrak b$ and the change of the trace in Lemma~\ref{s:lem:sea}. With Proposition~\ref{prop:transfer}(b) this gives the first claim of (b). For the second one we have $\abs{O^{\rm c}\setminus\Omega}\le\xi V_0$, and since $\cX(\Gamma^{\rm c},P^{\rm c})\ge0$ by \cite[Lemma 2.1]{G}, Proposition~\ref{prop:transfer}(a) gives $a\abs{\Omega\setminus O^{\rm c}}\le\cT_t+\xi V_0+CD^{-2}V_1$. The set $\Omega$ of the pair differs from $I_\omega$ at most by $\Omega_\omega\setminus I_\omega$, by $\mathfrak b$, and by the points of $I_\omega$ within the distance $5w$ from its boundary, whose volume is at most $CD\mathfrak a$.
+\end{proof}
+
+\subsection{The energy from below}
+\begin{lemma}\label{s:lem:trace}
+For every $\zeta>0$ there is $n_\zeta$ such that $\cX(\Gamma,P)\ge(\Sigma_*-\zeta)n^{1-1/d}$ for all states with a trace $n\ge n_\zeta$. Here $n$ does not have to be an integer.
+\end{lemma}
+\begin{proof}
+Let $j\le n<j+1$. For the given $P$ and $O$ let $\Lambda_i$ be the infimum of $\sum_{k\le i}\int(\abs{P\nabla G_k}^2+\alpha\abs{(1-P)\nabla G_k}^2)$ over orthonormal functions $G_1,\dots,G_i\in H^1$ with $PG_k=G_k$. The smallest value of this form on all operators $0\le\Gamma'\le1$ with the trace $n$ on the space of these functions is the linear interpolation between $\Lambda_j$ and $\Lambda_{j+1}$. We have $\Lambda_i+a\abs O\ge e_i$ by the definition of $e_i$. So $\cX(\Gamma,P)+\kappa n$ is at least the linear interpolation between $e_j$ and $e_{j+1}$. By \cite[(1.4)]{G} $e_i-\kappa i\ge(\Sigma_*-\frac\zeta2)i^{1-1/d}$ for large $i$, and $(j+1)^{1-1/d}\ge j^{1-1/d}\ge(1-\frac1n)\,n^{1-1/d}$. This is the claim for large $n$.
+\end{proof}
+\begin{theorem}\label{s:thm:lower}
+For every $\zeta>0$ there are $U_\zeta,h_\zeta,C_\zeta$ such that for $U\ge U_\zeta$, $h\ge h_\zeta$ and $L\ge C_\zeta h^{1/d}R$
+\[
+ S_L(h)\ge(\sigma_d-\zeta)\,\abs{\partial B_*}\,h^{1-1/d} .
+\]
+\end{theorem}
+\begin{proof}
+Let $f$ be the ground state. If $X_f=S_L(h)\ge(\Sigma_*+1)h^{1-1/d}$, there is nothing to show. Otherwise Proposition~\ref{s:prop:states}, Lemma~\ref{s:lem:trace} and $\cX\ge0$ give
+\[
+ S_L(h)+\zeta_2h^{1-1/d}\ge\E\,\cX(\Gamma^{\rm c},P^{\rm c})\ge(1-\zeta_2)(\Sigma_*-\zeta_2)\big((1-\zeta_2)h\big)^{1-1/d}
+\]
+for $h\ge h_\zeta$, and $\zeta_2$ is as small as we like.
+\end{proof}
+Together with Theorem~\ref{u:thm} this proves Theorem~\ref{thm:energy}.
+
+\subsection{States with nearly the smallest energy}
+\begin{proposition}\label{s:prop:ball}
+For every $0<\zeta\le1$ there is $\zeta_3>0$, and for every $C_0\ge1$ there is $n_0$, such that the following holds. \emph{The number $\zeta_3$ does not depend on $C_0$.} Let $(\Gamma,P)$ be a state with the trace $n\ge n_0$, $\rho\le C_0$, $\int_{B_1(y)}t\dd x\le C_0$ for all $y$, and $\cX(\Gamma,P)\le(\Sigma_*+\zeta_3)n^{1-1/d}$. Then there is a ball $\mathcal B\subset\R^d$ with $\abs{\mathcal B}=n/\rho_*$ and $\abs{O\triangle\mathcal B}\le\zeta n$.
+\end{proposition}
+\begin{proof}
+$C'$ denotes numbers that depend on $C_0$ and $d$, $\lambda=n^{1/d}$ and $S=n^{1-1/d}$. We have $\int\cD\dd x\le CS$ by \cite[Lemma 2.1]{G}.
+
+\emph{Step 1, the density.} We claim that for every $\zeta'>0$ and large $n$
+\begin{equation}\label{s:eq:density}
+ \int\abs{\rho-\rho_*\one_O}\dd x\le\zeta'n .
+\end{equation}
+We divide $\R^d$ into unit cubes $c$. Let $r,\delta$ be the numbers in \cite[Lemma 2.3]{G} for $C_0$, $w=\sqrt d$ and a small $\eta$. The integral of $\cD_3$ over $B_{2r}(x)$ is at least the one of $\abs{\one_O(x+z)-\one_O(x)}$, so if $\cD(B_{2r}(x))\le\delta'$ and $\delta'$ is small, then $\abs{B_r(x)\cap O}\le\delta$ or $\abs{B_r(x)\setminus O}\le\delta$. The cubes for which $\cD$ has an integral of more than $\delta'$ over the ball around the center are at most $C'_\eta S$, and each contributes at most $C'$. In the second case \cite[Lemma 2.3]{G} gives $\int_c\abs{\rho-\rho_*\one_O}\le2\eta$ and $\abs{c\cap O}\ge\frac12$. So the number of these cubes is at most $2\abs O$. In the first case let $\delta\le\frac12$. For every $x\in c\cap O$ the set of the $z\in[-1,1]^d$ with $x+z\notin O$ has a measure of at least $1$. So $\abs{c\cap O}\le\int_c\cD_3$, and the integral over $c$ is at most $C'\int_c\cD_3$. Together the left side of \eqref{s:eq:density} is at most $C'_\eta S+4\eta\abs O$. This gives first $\abs O\le Cn$, and then the claim.
+
+\emph{Step 2, a cube with a fixed part of the holes.} Let $O'$ be the union of the unit cubes $c$ with $\abs{c\cap O}\ge\frac12$. Then
+\begin{equation}\label{s:eq:cubes}
+ \abs{O\triangle O'}\le CS,\qquad\Per(O')\le CS .
+\end{equation}
+In fact, for every cube $c$ and for every pair of neighbors $c\subset O'$, $c'\not\subset O'$ the integral of $\cD_3$ over the cube and its neighbors is at least $c\min(\abs{c\cap O},\abs{c\setminus O})$, and at least a constant. (A shift from one point of $c\cup c'$ to another one is the sum of two shifts in $[-1,1]^d$.) Let $\delta_1>0$. We consider a grid of cubes $q$ that consist of cubes $c$, with the side $\lfloor\lambda\rfloor$. If $\abs{O'\cap q}\le\delta_1\lambda^d$ for all of them, and $\delta_1\le\frac14$, then for large $n$ by the relative isoperimetric inequality
+\[
+ \abs{O'}\le(\delta_1\lambda^d)^{1/d}\sum_q\abs{O'\cap q}^{1-1/d}\le C\delta_1^{1/d}\lambda\Per(O')\le C\delta_1^{1/d}n .
+\]
+But $\abs{O'}\ge\frac n{2\rho_*}$ for large $n$ by \eqref{s:eq:density} and \eqref{s:eq:cubes}. So there is a number $\delta_1$, which depends only on $d$, and a cube $q_0$ of the side $\lfloor\lambda\rfloor$ with $\abs{O'\cap q_0}\ge\delta_1n$. Let $y$ be its center.
+
+\emph{Step 3, the cut.} Let $K\ge4d$. For $r\in[d\lambda,K\lambda]$ let $\varphi_r,\psi_r$ be Lipschitz functions of $\abs{x-y}$ with $\varphi_r^2+\psi_r^2=1$, $\varphi_r=1$ for $\abs{x-y}\le r$, $\varphi_r=0$ for $\abs{x-y}\ge r+1$ and with gradients of at most $C$. Let $\Gamma_1=\varphi_r\Gamma\varphi_r$, $\Gamma_2=\psi_r\Gamma\psi_r$. By \cite[(2.3)]{G}
+\[
+ \cX(\Gamma_1)+\cX(\Gamma_2)\le\cX(\Gamma)+C'\,\abs{O\cap\{r<\abs{x-y}<r+1\}} ,
+\]
+where the volume in the layer is counted twice on the left side. The mean of the last term over $r$ is at most $\frac{C'}{K\lambda}\abs O\le\frac{C'}KS$. We fix an $r$ for which it is not larger, and we take $K=\max(4d,C'/\zeta_3)$. \emph{So $K$ depends on $C_0$, but the loss does not.} Let $n_1,n_2$ be the traces, $n_1+n_2=n$. By \eqref{s:eq:density} and Step 2 $n_1\ge\frac12\rho_*\delta_1n$ for large $n$. We claim that for every $\zeta'>0$ we have $n_2\le\zeta'n$, if $\zeta_3$ is small depending on $\zeta'$ and $d$, and $n$ is large. Otherwise Lemma~\ref{s:lem:trace} for both parts gives
+\[
+ (\Sigma_*+2\zeta_3)S\ge(\Sigma_*-\zeta_3)\big(n_1^{1-1/d}+n_2^{1-1/d}\big)\ge(\Sigma_*-\zeta_3)\big(1+c(\zeta')\big)S
+\]
+with a number $c(\zeta')>0$ that depends only on $\zeta'$ and $d$, because $u\mapsto u^{1-1/d}$ is strictly concave, $n_1\ge\frac12\rho_*\delta_1n$ and $n_2\ge\zeta'n$. This is a contradiction. Let $O_1=O\cap B_{r+1}(y)$ be the set of $\Gamma_1$. The trace of $\Gamma$ outside of $B_{r+1}(y)$ is at most $n_2$. So by \eqref{s:eq:density}, and since $\cX(\Gamma_2)\ge0$,
+\begin{equation}\label{s:eq:one}
+ \cX(\Gamma_1)\le(\Sigma_*+2\zeta_3)S,\quad n_1\ge(1-\zeta')n,\quad\abs{O\setminus O_1}\le\frac1{\rho_*}\Big(n_2+\int\abs{\rho-\rho_*\one_O}\dd x\Big)\le\frac{2\zeta'}{\rho_*}n .
+\end{equation}
+
+\emph{Step 4, compactness.} Let $\zeta'$ and then $\zeta_3$ be small depending on $\zeta$ and $d$, as in Step 3. Assume that for this $\zeta_3$ and some $C_0$ the proposition is false. Then there are states $\Gamma_{(i)}$ with traces $n_i\to\infty$ without such a ball. For large $i$ we get states $\Gamma_{(i),1}$ with \eqref{s:eq:one}, whose sets lie in balls of the radius $K\lambda_i+1$ with the same $K$, and by translations we may assume that the centers are at $0$. The proof of \cite[Proposition 5.2]{G} holds for this sequence. It uses of the minimizers only that the sets lie in $\lambda B_{r_0}$, that $\cX\le CS$ and $\int(\rho+t)\le C\lambda^d$, the bounds $\rho\le C$ and $\int_{B_1(y)}t\le C$ in \cite[Lemma 3.2]{G}, and for the volume of the limit \eqref{s:eq:density}. (For $\Gamma_{(i),1}$ the constant $C_0$ gets larger by a factor $C$.) So for a subsequence the scaled sets $\lambda_i^{-1}O_{(i),1}$ converge in $L^1$ to a set $E$ of finite perimeter with
+\[
+ \sigma_d\Per(E)\le\liminf S_i^{-1}\cX(\Gamma_{(i),1})\le\Sigma_*+2\zeta_3,\qquad\frac{1-2\zeta'}{\rho_*}\le\abs E\le\frac{1+2\zeta'}{\rho_*} .
+\]
+By the stability of the isoperimetric inequality \cite{FMP} there is a $y'$ with $\abs{E\triangle(y'+B_*)}\le C(\zeta'+\zeta_3)^{1/2}\le\frac\zeta4$. \emph{The constant $C$ here depends only on $d$. The constants in the convergence depend on $C_0$, but this only matters for the size of $n_0$.} With \eqref{s:eq:one} $\abs{O_{(i)}\triangle\lambda_i(y'+B_*)}\le\zeta n_i$ for large $i$, a contradiction.
+\end{proof}
+
+\subsection{The places of the holes}
+Now we regard $\Lambda$ as a subset of the torus of the side $l$, in units of $R$, and $\abs\cdot$ is the volume in these units. For a set $B$ and a configuration $X=(H,D)$ of the holes and the doublons let $q_B(X)=\#(H\cap B)-\#(D\cap B)$ be the charge in $B$, which is the number of the missing electrons in $B$. Let $0<\zeta\le1$, and let the torus be divided into cubes $\mathsf c$ whose side is a power of two in the lattice and lies between $\zeta h^{1/d}$ and $2\zeta h^{1/d}$, in units of $R$.
+\begin{theorem}\label{s:thm:place}
+For every $\zeta$ as above there are $U_\zeta$, $h_\zeta$, $C_\zeta$ and $\zeta_4>0$ with the following property. Let $U\ge U_\zeta$, $h\ge h_\zeta$, $L\ge C_\zeta h^{1/d}R$ and $(L/R)^d\le h^{1+1/(4d)}$, and let $g$ be a normalized state with $N-h$ electrons and
+\[
+ \ip gHg\le E_h+\zeta_4R^{-2}h^{1-1/d} .
+\]
+Choose the configuration $X$ with the law $\norm{g(X)}^2$. With a probability of at least $1-\zeta$ there is a ball $B_0$ in the torus with $\abs{B_0}=h/\rho_*$ such that, simultaneously for all cubes $\mathsf c$ of the grid,
+\begin{equation}\label{s:eq:place}
+ \big|\,q_{\mathsf c}(X)-\rho_*\abs{B_0\cap\mathsf c}\,\big|\le\zeta\,\rho_*\abs{\mathsf c} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $f=Yg$, so $X_f\le S_L(h)+\zeta_4h^{1-1/d}\le(\Sigma_*+2\zeta_4)h^{1-1/d}$ by Theorem~\ref{u:thm}.
+
+\emph{Step 1, a ball for every leaf.} We use Proposition~\ref{s:prop:states} with a small $\zeta_2$. In the event $\mathsf G$ we have $\cX(\Gamma^{\rm c},P^{\rm c})\ge(\Sigma_*-C\zeta_2)h^{1-1/d}$ by Lemma~\ref{s:lem:trace}, and always $\cX\ge0$. The mean of $\cX$ is at most $(\Sigma_*+2\zeta_4+\zeta_2)h^{1-1/d}$. So the mean of $\one_{\mathsf G}(\cX-(\Sigma_*-C\zeta_2)h^{1-1/d})$ is at most $C(\zeta_4+\zeta_2)h^{1-1/d}$. Let $\zeta_5$ be small, and let $\zeta_3$ be the number in Proposition~\ref{s:prop:ball} for $\zeta_5$ in place of $\zeta$. We choose $\zeta_2$ and $\zeta_4$ small depending on $\zeta_3$ and $\zeta_5$. \emph{Then $C_0$ in Proposition~\ref{s:prop:states} is fixed, and it determines only how large $h$ has to be.} By Markov's inequality, with a probability of at least $1-\zeta_5$ the event $\mathsf G$ holds and $\cX\le(\Sigma_*+\zeta_3)n^{1-1/d}$. Then Proposition~\ref{s:prop:ball} gives a ball $\mathcal B$ with $\abs{O^{\rm c}\triangle\mathcal B}\le2\zeta_5h$. Its radius is less than $\frac14l$, so its projection to the torus is a ball with the same volume. The projection of $\R^d$ to the torus does not increase the volume of a symmetric difference. We write $\mathcal B$ for the projection too. We change its radius such that its volume is $h/\rho_*$, and get $\abs{\sfF\triangle\mathcal B}\le C\zeta_5h$. \emph{The good event depends on the leaf, on $\omega$ and on $t$, but the set $\sfF$ depends only on the leaf.} We choose for every leaf a ball $\mathcal B_\lambda$ with this volume for which $\abs{\sfF\triangle\mathcal B_\lambda}$ is minimal. If a leaf has at least one good pair $(\omega,t)$, then $\mathcal B_\lambda$ satisfies the last estimate. The probability of these leaves is at least the one of the good event. So with a probability of at least $1-\zeta_5$
+\begin{equation}\label{s:eq:leafball}
+ \abs{\sfF\triangle\mathcal B_\lambda}\le C\zeta_5h .
+\end{equation}
+
+\emph{Step 2, the real holes.} Let $N_B(X)=\sum_{x\in B}p_X(x)$ be the mean number of the marks in $B$. We claim that for every leaf with \eqref{s:eq:leafball} and $\abs{\rho_*v(\sfF)-h}\le\zeta_5h$, for every configuration $X$ on its support and for every cube $\mathsf c$ of the grid
+\begin{equation}\label{s:eq:marks}
+ \abs{N_{\mathsf c}(X)-\rho_*\abs{\mathcal B_\lambda\cap\mathsf c}}\le C(\zeta_5+b)h .
+\end{equation}
+Consider the deep blocks and the full cubes that have been read. For each of them the labels give $n_B\ge(1-2b)\rho_*\abs B$, where $n_B$ counts the marks with the weight $\chi_B^2$, which is zero at a distance of more than $s_1$ from $B$, and the sum of all these weights is one at every point. The blocks have sides of at most $\ell_k\le C(1+\log h)^{100}$. So those that meet $\mathsf c$ and that do not lie in $\mathsf c$ with a distance of at least $s_1$ from the boundary have together a volume of at most $C\ell_kh^{1-1/d}$. Hence
+\[
+ N_{\mathsf c}(X)\ge(1-2b)\rho_*\abs{\sfF\cap\mathsf c}-C\ell_kh^{1-1/d},\qquad N_{\Lambda\setminus\mathsf c}(X)\ge(1-2b)\rho_*\abs{\sfF\setminus\mathsf c}-C\ell_kh^{1-1/d} .
+\]
+\emph{The sum of the two numbers is exactly $h$.} So the second bound is an upper bound for $N_{\mathsf c}$, and with $\abs{h-\rho_*v(\sfF)}\le\zeta_5h$ and \eqref{s:eq:leafball} we get \eqref{s:eq:marks} for large $h$.
+
+\emph{Step 3, the charges.} For every matching $\pi$ the charge $q_{\mathsf c}$ is the number of the marks in $\mathsf c$, plus the number of the pairs with only the hole in $\mathsf c$, minus the number of the pairs with only the doublon in $\mathsf c$. So $\abs{q_{\mathsf c}(X)-N_{\mathsf c}(X)}\le\mathsf Y(X)$, where $\mathsf Y(X)$ is the mean number of the pairs that cross a plane between cubes of the grid, for a random matching. We use \cite[Proposition 4.1]{N} for the state $f$ with $\sm=0$ and with $\sP$ from \cite[(3.3)]{N} for the set of the sites next to these planes, whose number is at most $CR^{d-1}V/(\zeta h^{1/d})$. Every pair that crosses a plane has $\sP\ge c$. With \eqref{l:eq:adm} for $\mathfrak e=\mathsf s(0)$, as in part (1) of the proof of Proposition~\ref{l:prop:leaf},
+\[
+ R^2U\,\E_f\mathsf Y\le C\Big(X_f+\frac hl+\frac{\varepsilon V}{R\,\zeta h^{1/d}}\Big)\le C_\zeta\,h^{1-1/d}\Big(1+\frac Vh\Big)\le C_\zeta h^{1-3/(4d)} .
+\]
+So for large $h$ we have $\mathsf Y\le\zeta_5h$ with a probability of at least $1-\zeta_5$. The law $\norm{f(X)}^2$ is the sum of $\norm{\theta_\lambda f(X)}^2$ over the leaves. Moreover $\rho_*\abs{\mathsf c}\ge c\,\zeta^dh$. Therefore, if $\zeta_5+b\le c\,\zeta^{d+1}$ with a small $c$, for the configurations of $f$ with a probability of at least $1-\frac\zeta4$ there is a ball with \eqref{s:eq:place} and with $\frac\zeta4$ in place of $\zeta$ on the right side.
+
+\emph{Step 4, back to the Hubbard model.} Let $B_1,\dots,B_{n'}$ be the balls with the volume $h/\rho_*$ and with centers in a grid whose side is a small multiple of $\zeta^{d+1}h^{1/d}$, so $n'\le C_\zeta V/h$, and let $n''\le C_\zeta V/h$ be the number of the cubes $\mathsf c$. Let $\mathsf w$ be a smooth function with $0\le\mathsf w\le1$, $\mathsf w=1$ on $[-\frac\zeta2,\frac\zeta2]$ and $\mathsf w=0$ outside of $(-\zeta,\zeta)$, and
+\[
+ \mathsf w_{i,\mathsf c}=\mathsf w\Big(\frac{q_{\mathsf c}-\rho_*\abs{B_i\cap\mathsf c}}{\rho_*\abs{\mathsf c}}\Big),\qquad\mathsf W=1-\prod_i\Big(1-\prod_{\mathsf c}\mathsf w_{i,\mathsf c}\Big) .
+\]
+All these operators are functions of the configuration, and $0\le\mathsf W\le1$. If $\mathsf W(X)\ne0$, then \eqref{s:eq:place} holds for one of the balls $B_i$. So the probability in the theorem is at least $\ip g{\mathsf Wg}=\ip f{Y\mathsf WY^*f}$. By Step 3 $\ip f{\mathsf Wf}\ge1-\frac\zeta4$. The indicator function of a cube $\mathsf c$ changes at most at $C(Rh^{1/d})^{d-1}$ sites, so \cite[(2.2)]{N} gives
+\[
+ \norm{Yq_{\mathsf c}Y^*-q_{\mathsf c}}\le\frac CUR^{d-1}h^{1-1/d}\le Ch^{1-1/d},\qquad\norm{Y\mathsf w_{i,\mathsf c}Y^*-\mathsf w_{i,\mathsf c}}\le C_\zeta h^{-1/d} .
+\]
+For the second estimate we have used that $\norm{\mathsf w(\mathsf A)-\mathsf w(\mathsf B)}\le C_\zeta\norm{\mathsf A-\mathsf B}$ for self-adjoint operators and a smooth function with compact support. We replace the factors in $\mathsf W$ one after the other. The norms of all factors are at most one, so
+\[
+ \norm{Y\mathsf WY^*-\mathsf W}\le n'n''C_\zeta h^{-1/d}\le C_\zeta\Big(\frac Vh\Big)^2h^{-1/d}\le C_\zeta h^{-1/(2d)} .
+\]
+This is at most $\frac\zeta4$ for large $h$.
+\end{proof}
+With $\zeta'=\zeta_4$ this is Theorem~\ref{thm:drop}. The condition $(L/R)^d\le h^{1+1/(4d)}$ holds in the thermodynamic limit at every fixed $U$ and every fixed density of the holes, for large $L$, because $(L/R)^d$ is then a constant times $h$. We do not expect that \eqref{s:eq:place} holds without a condition of this kind: in an extremely large crystal the charge of the undoped phase should fluctuate somewhere by the amount that is allowed for one cube. Theorem~\ref{s:thm:lower} needs no such condition.
+
+\enlargethispage{2\baselineskip}
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Bodineau} T. Bodineau, The Wulff construction in three and more dimensions, Comm. Math. Phys. \textbf{207} (1999), 197--229.
+\bibitem{CP} R. Cerf and A. Pisztora, On the Wulff crystal in the Ising model, Ann. Probab. \textbf{28} (2000), 947--1017.
+\bibitem{DKS} R. Dobrushin, R. Koteck\'y and S. Shlosman, Wulff Construction: A Global Shape from Local Interaction, Translations of Mathematical Monographs \textbf{104}, American Mathematical Society, Providence, 1992.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{FS} C. Fischbacher and G. Stolz, Droplet states in quantum XXZ spin systems on general graphs, J. Math. Phys. \textbf{59} (2018), 051901.
+\bibitem{FLS} R. L. Frank, M. Lewin and R. Seiringer, Liquid drop model for nuclear matter in the low density limit, Comm. Pure Appl. Math. (2026), doi:10.1002/cpa.70039.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi, Segregation in the Falicov--Kimball model, Comm. Math. Phys. \textbf{227} (2002), 243--279.
+\bibitem{FMP} N. Fusco, F. Maggi and A. Pratelli, The sharp quantitative isoperimetric inequality, Ann. of Math. (2) \textbf{168} (2008), 941--980.
+\bibitem{V} D. Goel, Strong repulsion gives the holes in the Hubbard model the energy of a liquid drop at every light doping, preprint, December 2026, doi:10.5281/zenodo.25587401.
+\bibitem{VI} D. Goel, Strong enough repulsion gathers any fixed number of holes in the Hubbard model into one connected ferromagnetic region, preprint, December 2026, doi:10.5281/zenodo.25587909.
+\bibitem{G} D. Goel, Strong enough repulsion makes large drops of holes round in the square and cubic Hubbard models, preprint, December 2026, doi:10.5281/zenodo.25589815.
+\bibitem{J} D. Goel, Light doping splits the 3D $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595349.
+\bibitem{K} D. Goel, Light doping splits the square-lattice $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595403.
+\bibitem{L} D. Goel, Light doping splits the Hubbard model at every fixed strong repulsion $U$ into two phases, up to energies smaller than every power of $1/U$, preprint, December 2026, doi:10.5281/zenodo.25595529.
+\bibitem{M} D. Goel, Light doping splits the Hubbard model into hole-poor and hole-rich phases at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25595982.
+\bibitem{N} D. Goel, Light doping splits the Hubbard model into an undoped phase and a hole-rich phase at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25599281.
+\bibitem{NS} B. Nachtergaele and S. Starr, Droplet states in the XXZ Heisenberg chain, Comm. Math. Phys. \textbf{218} (2001), 569--607.
+\bibitem{Ueltschi} D. Ueltschi, Segregation in the asymmetric Hubbard model, J. Stat. Phys. \textbf{116} (2004), 681--697.
+\bibitem{Visscher} P. B. Visscher, Phase separation instability in the Hubbard model, Phys. Rev. B \textbf{10} (1974), 943--945.
+\end{thebibliography}
+\end{document}
