@@ -1,0 +1,16 @@
+{
+  "challenge_module": "DropChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "OneDrop.Results.theorem_1_1",
+    "OneDrop.Results.theorem_1_2",
+    "OneDrop.Results.corollary_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

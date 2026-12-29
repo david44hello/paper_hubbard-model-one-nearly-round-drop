@@ -1,0 +1,146 @@
+Copyright (C) Dave Goel 2026--now. See LICENSE and NOTICE.
+
+Sources of the OneDrop proofs
+
+The headings below group related proofs. Each entry names files under
+lean/OneDrop, then the earlier modules used or adapted. Module names omit
+the .lean extension. G and N refer to the source revisions in NOTICE.
+The terms of each source apply to the material retained from it. Citing
+a module here makes no new license grant.
+
+Hubbard estimates
+
+The original Hubbard material identified in NOTICE-G and NOTICE-N retains
+the Apache License, Version 2.0. This includes portions passed on through
+the rectangular partitions in FixedU and WeakExchange.
+
+  Spectral adapts the spectral expansion in
+  HubbardCoexistence.Phys.MixedStates for the mixed-state argument.
+
+  FreeState uses the diagonal Bernoulli density and mode operators of
+  HubbardFerro.Typical.Section41Front for the occupation calculation.
+  ComplementWick imports the same module for the particle-hole argument.
+
+  DirTwo and RowAt vary the transverse coefficient in the planar line
+  and quarter-tolerance estimates. The sources include HubbardPlane.Body
+  (LineGood, LinesBound and TorForm) and N's FixedU (Large31LineGood,
+  Large31LinesBound, Large31Coarse, GainQuarter and GainWideRow).
+
+  IsoTwo, FlipTwo and EndGradAt vary the dipole coefficient in the
+  isolated-flip, hopping and endpoint bounds. They use HubbardPlane.Flip
+  (Cube, Dipole, Isolate and Hops) and N's FixedU (Large31Isolate,
+  Large31Hops, Large31Split and Large31EndGrad).
+
+  DirThreeDefs, DirThreeScales, DirThreePotential and DirThree vary the
+  coefficients in the cubic line and torus forms. The sources are
+  HubbardTexture.Line (Defs, Scales and Potential) and HubbardTexture.Body
+  (Vec, TorQ and Dir).
+
+  IsoThree and FlipThree use the cubic comparisons of HubbardTexture.Flip
+  (Cube, Dipole, Isolate and Hops) and N's WeakExchange (FlexBodyIsolate,
+  FlexFlip and FlexHops) with a variable positive coefficient.
+
+  CubicBracketAt, CubicBracketAtCompare and CubicBracketAtGeo adapt the
+  one-body, torus and wall estimates to two coefficients. The sources
+  include HubbardTexture.Body (OneBody, FlipStep, Vec, TorQ and Geo)
+  and N's WeakExchange (FlexOneBody, FlexBodyFlipStep and FlexBodyGeo).
+
+  FlexBracketAt, FlexTestsAt, FiniteTestAt, FlexSide, FlexFamilyAt and
+  FlexMeasured vary the stiffness in the finite tests and the energy of
+  the weighted family. They use HubbardTexture.Body.Bracket and N's
+  WeakExchange (FlexBracket, FlexTests, FlexSchedule, FlexTexture,
+  FlexFamily and FlexAverage).
+
+Continuum estimates from G
+
+The following source modules are in RoundDrop.
+
+  StatementCopy adapts Comparison and Paper.Statements. Its perimeter
+  definitions come from OptimalBalls.Defs under Apache-2.0. It proves
+  equality of the two cell infima and transfers the geometric hypotheses
+  for the three lattice theorems.
+
+  Band uses the translation argument of Modulation and the scalar symbol
+  of TiltCostDerivative. SlopeInt takes two estimates from WeightedModes.
+  CoarseMass uses the sum rule as in DefectBounds.
+
+  CompactDensityTrace adapts SpliceBasis, FacesBasis and FacesSea to a
+  basis supported on a set of finite measure. EqualVolume specializes
+  the perimeter scaling argument of FacesBall.
+
+  LocalCutSource adapts SpliceOld and TiltCostLimit to a weighted frame.
+  LocalCut specializes the product and contraction arguments of Multiplier,
+  SpliceProduct, SpliceCut, SpliceHilbert and RigidityAnalysis.
+  Respin includes a local proof of gamma_le from SplicePlan.
+
+  FractionalSet takes set lemmas from RescaledSet and ExtractSet.
+  FractionalAction uses Push, LocalLimit and Extraction with independent
+  rescaling. FractionalCell, FractionalMean, FractionalGlobal and
+  FractionalLower use the shifted cubes, averages and limit arguments
+  of the Blowup modules for fractional occupations.
+
+Lattice estimates from N
+
+  Slope follows the slope calculation in FromZero.Ground. DenseCell3
+  adapts WeakExchange.GlueAverageDefectBase and ExactHubbard
+  (RegisterReduction, RegisterLoss and RegisterScale) to a wider range
+  of densities.
+
+  ScaleGap follows the occupation calculation in FixedU.Sectors.
+  LinearSeed uses the comparison in FromZero.PairCut with exponent one.
+  MarkCharge uses the variation set of ExactHubbard.Effective. SumGains
+  takes the fixed-layout calculation from FromZero.TreeMass.
+
+  CollarSampleMean separates the numerical bound from the construction
+  in replacement_of_section15_bounds in WeakExchange.TruncatedPair.
+  CollarSamplePrice localizes the bulk estimate in toPair_excess_le
+  in WeakExchange.TruncatedPairCollar to the side receiving the sea.
+
+  DrawTwo and DrawThree adapt the finite cell estimates of
+  SquareTJ.CollarCellAssembly2D and WeakExchange.CellAssembly to a
+  fixed torus size. GridFee uses WeakExchange.DrawAssembly.
+
+  PlanarZero and CubicZero use the exchange bounds of FixedU.PlanarExchange
+  and FixedU.FlexExchangeFixed. PlanarComponent and CubicComponent adapt
+  the reductions in FromZero.PlaneComponent and FromZero.FineReduction
+  with the new local error estimates. SharpPlane and SharpCubic use the
+  recorded estimates of FromZero.PlaneBracket and FromZero.FineRecord.
+
+  PlaneMeshFee and CubeMeshFee use FromZero.PlaneMesh and
+  FromZero.MeshTheorem with charge-dependent errors. CompareWide,
+  SharpAverage and WideSeam adapt the strip comparisons of
+  FromZero.WideEstimate, FromZero.WideDirection and FromZero.WideAverage.
+
+  PlanarFixed and PlaneConstant use the planar bounds in
+  FromZero.PlaneFixed. CubicFinal and CubicConstant use the cubic bounds
+  in FromZero.CubicFixed.
+  CubeSeam uses the physical trial bounds of FromZero.DrawBound.
+  JoinClip uses the trials of FromZero.ClippedTrial and FromZero.WideTrial.
+
+Further passages shared with N
+
+  OneDrop module     Corresponding source modules
+  CubeBillBound      FromZero.LayerConclusion
+  EndpointAt         FixedU.GainLast, FixedU.GainComparison
+  FeeCollar          WeakExchange.OneCollar
+  FeeGain            FromZero.PlanePositive, FromZero.PhysicalGain
+  FirstLeaf          FromZero.FirstLaw
+  FrontCharge        FromZero.DrawBound
+  GainTwoAt          FixedU.GainTranslations, FixedU.PositiveGain
+  JoinElectronic     FromZero.TrialElectron, FromZero.TrialSurface
+  LateGrid           FixedU.SharedBudget, WeakExchange.BalancedLimit
+  MeshAt             FixedU.GainMeshSum
+  PlanarBoth         ExactHubbard.PlanarMoments
+  PlaneAt            FromZero.PlaneSurface
+  PlaneInternalAt    FixedU.GainInner
+  PlanePriceAt       FromZero.PlaneConditions, FromZero.PlaneRecord
+  PlaneScheduleAt    FixedU.GainEndpoints
+  PlaneSeams         FromZero.WideAverage
+  RealNear           FromZero.PlaneNear
+  RealPlane          FromZero.PlaneComparison
+  SeamWitness        FromZero.ClipCompare, FromZero.WideTrial
+  SharpStrips        ExactHubbard.PlanarStrips, ExactHubbard.WideInputs
+  SignedClean        FromZero.CleaningScalar
+  SmallGain          ExactHubbard.PlanarSchedule, FixedU.PositiveGain
+  WideRates          FromZero.PlaneRates, FromZero.GainRates
+  WideSpend          FromZero.PlaneScale, FromZero.SpendScale

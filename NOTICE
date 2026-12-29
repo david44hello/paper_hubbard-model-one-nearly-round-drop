@@ -1,0 +1,67 @@
+Copyright (C) Dave Goel 2026--now. See LICENSE.
+
+Earlier proofs by Dave Goel
+
+This distribution includes selected modules and adaptations from two
+proofs. The source licenses and notices are reproduced in full.
+
+  G   Large drops in the square and cubic Hubbard models
+      paper_round-hole-drops-hubbard-model
+      fd417b6d31ffe379e6ed51eb882370706c5d2984
+      third_party/LICENSE-G and third_party/NOTICE-G
+
+  N   Phase separation from zero doping
+      paper_hubbard-model-phase-separation-from-zero-doping
+      d85a6538db909c66daa8c2fbf34fe09661e59260
+      third_party/LICENSE-N and third_party/NOTICE-N
+
+Paths and file lists in those copies refer to their respective source
+editions. The Apache License, Version 2.0 referenced there, including
+G's THIRD_PARTY/Apache-2.0.txt, is supplied here as
+third_party/Apache-2.0.txt. The earlier grants continue to apply to the
+corresponding files and portions wherever they appear here.
+
+Included source modules
+
+Source and script paths below are relative to lean/. G supplies
+HubbardRegion, OptimalBalls and RoundDrop. N supplies ExactHubbard,
+FixedU, FromZero, SquareTJ and WeakExchange. The two proofs share
+HubbardCoexistence, HubbardDoping, HubbardFerro, HubbardPlane,
+HubbardSurface and HubbardTexture. Modules common to both source trees
+are included once.
+
+The original Hubbard material from revisions 595efa3b and 11fdc534 and
+the optimal shapes material from 352255de retain their Apache-2.0 terms.
+This includes the extracts in HubbardSurface/Energy.lean and
+HubbardSurface/Localization.lean. The connected-region proof at f82d1fe3
+retains its earlier terms. See third_party/NOTICE-G for its adaptations
+from OpenAI, the drift-lean project and Mathlib, their authors and
+copyright notices, and for the sources of the RoundDrop adaptations.
+See third_party/NOTICE-N for the earlier material in ExactHubbard, FixedU
+and WeakExchange.
+
+Changes in this edition
+
+N's RegistryChallenge.lean and RegistrySolution.lean moved to FromZero/.
+Within FromZero, Aggregate, ContourLaw, Gain, LocalProof, Prescribed and
+Steps now import FromZero.RegistryChallenge. FixedEstimates now imports
+FromZero.RegistrySolution. The two moved files retain their contents.
+
+DropChallenge.lean combines and adapts definitions from G's
+RegistryChallenge.lean and N's DopingChallenge.lean for the three main
+statements. Its lattice and Fock definitions from HubbardFerro.Model and
+its divergence, perimeter and cube definitions from OptimalBalls.Defs
+retain their Apache-2.0 terms. OneDrop/StatementCopy.lean uses these
+perimeter definitions and adapts the cell definitions and comparison
+proofs from G to identify the three statements with the library results.
+
+See third_party/ADAPTATIONS for the source of the spectral expansion,
+slope calculation, lattice estimates and other adaptations in OneDrop.
+
+The files scripts/audit.py and scripts/check.sh adapt G's verification
+scripts to this proof. The shell script also draws on N's checks.
+PrintAxioms.lean adapts G's probe to the three results of this edition.
+The Lake and comparison settings identify this project, its libraries
+and the statements to compare. The earlier Apache-2.0 portions of the
+verification scripts and configuration described in third_party/NOTICE-G
+retain that license.

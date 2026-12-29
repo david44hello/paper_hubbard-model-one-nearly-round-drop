@@ -1,0 +1,13 @@
+Copyright (C) Dave Goel 2026--now. All rights reserved for new Lean work
+and documentation, except where an individual file or portion carries
+its own grant. The terms of the manuscript remain unchanged.
+
+Earlier grants remain in force. This includes the terms of the large-drop
+and zero-doping proofs at revisions fd417b6d and d85a6538 and the earlier
+connected-region work at f82d1fe3. Material under the Apache License,
+Version 2.0 retains that license, including the files and portions from
+revisions 595efa3b, 11fdc534 and 352255de and the third-party contributions
+identified in the notices.
+
+See NOTICE for the source revisions, file locations and adaptations.
+The full Apache license is in third_party/Apache-2.0.txt.
